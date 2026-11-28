@@ -4,6 +4,7 @@ pub(crate) static _DEFAULT_SERVICE_NAME: &str = "__default_service__";
 pub(crate) struct BaseClient {
     pub(crate) base_url: std::collections::HashMap<String, String>,
     pub(crate) client: reqwest::Client,
+    pub(crate) request_source: Option<String>,
     pub(crate) auth: std::collections::HashMap<String, super::auth::AuthProvider>,
 }
 impl BaseClient {
@@ -32,6 +33,10 @@ impl BaseClient {
         mut builder: reqwest::RequestBuilder,
         auth_names: &[&str],
     ) -> crate::SdkResult<reqwest::RequestBuilder> {
+        builder = builder.header(
+            "X-MagicHour-Source",
+            self.request_source.as_deref().unwrap_or("sdk-rust"),
+        );
         for name in auth_names {
             if let Some(provider) = self.auth.get_mut(*name) {
                 builder = provider.add_auth(builder).await?;

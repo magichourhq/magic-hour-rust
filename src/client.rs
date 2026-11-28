@@ -16,6 +16,11 @@ impl Default for Client {
     }
 }
 impl Client {
+    /// Identify an integration using this SDK in Magic Hour request logs.
+    pub fn with_request_source(mut self, source: impl Into<String>) -> Self {
+        self.base_client.request_source = Some(source.into());
+        self
+    }
     /// Override the default underlying reqwest client
     pub fn with_client(mut self, client: reqwest::Client) -> Self {
         self.base_client.client = client;
