@@ -11,10 +11,10 @@ pub struct ListRequest {
     /// Whether any of the create request's `references` is a video. Used by `text-to-video`. Defaults to `false`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub has_video_reference: Option<bool>,
-    /// The `model` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`.
+    /// The `model` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`. `image-to-video` and `text-to-video` default to `default`, the model the create request picks for your plan, resolution and duration.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub model: Option<String>,
-    /// The `resolution` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`, `audio-to-video`, `ai-video-translator`, `ai-video-upscaler`. `ai-video-translator` defaults to `480p`.
+    /// The `resolution` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`, `audio-to-video`, `ai-video-translator`, `ai-video-upscaler`. `image-to-video` and `text-to-video` default to the resolution the create request uses on your plan. `ai-video-translator` defaults to `480p`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resolution: Option<String>,
     /// The `start_seconds` of the create request, for tools whose create request has it. Defaults to 0.
