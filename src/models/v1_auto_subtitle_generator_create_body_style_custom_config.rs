@@ -8,7 +8,7 @@ pub struct V1AutoSubtitleGeneratorCreateBodyStyleCustomConfig {
     /// Font size in pixels. If not provided, the font size is automatically calculated based on the video resolution.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub font_size: Option<f64>,
-    /// Font style (e.g., normal, italic, bold)
+    /// Use a style the selected Google Font offers. If it only offers Regular, set font_style to regular.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub font_style: Option<String>,
     /// Color used to highlight the current spoken text
