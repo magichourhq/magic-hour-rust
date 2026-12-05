@@ -9,7 +9,7 @@ pub struct V1AccountListResponse {
     pub email: Option<String>,
     /// Unique ID of the account that owns the API key.
     pub id: String,
-    /// Details of the account's subscription plan. `null` if the account has no subscription, e.g. a free account, an account that only purchased credit packs, or an account on usage-based API pricing.
+    /// Details of the account's subscription plan. `null` if the account has no subscription, e.g. a free account or an account that only purchased credit packs.
     ///
     /// Reflects the plan currently configured on the subscription. If a plan change is scheduled, `tier` stays on the current plan until the next payment succeeds, so `tier` and `name` can briefly disagree.
     #[serde(deserialize_with = "crate::core::patch::deserialize_required_nullable")]

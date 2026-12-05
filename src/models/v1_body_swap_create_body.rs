@@ -6,6 +6,6 @@ pub struct V1BodySwapCreateBody {
     /// Give your image a custom name for easy identification.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    /// Output resolution. Determines credits charged for the run.
+    /// Output resolution. On Free, use 640px. Resolution determines the credits charged.
     pub resolution: crate::models::V1BodySwapCreateBodyResolutionEnum,
 }

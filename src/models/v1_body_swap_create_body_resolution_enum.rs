@@ -1,4 +1,4 @@
-/// Output resolution. Determines credits charged for the run.
+/// Output resolution. On Free, use 640px. Resolution determines the credits charged.
 #[derive(serde::Serialize, serde::Deserialize, Debug, Default, Clone)]
 pub enum V1BodySwapCreateBodyResolutionEnum {
     #[default]
