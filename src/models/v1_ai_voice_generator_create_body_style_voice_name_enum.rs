@@ -594,8 +594,6 @@ pub enum V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnum {
     DaveBautista,
     #[serde(rename = "Dave Chappelle")]
     DaveChappelle,
-    #[serde(rename = "Dave Grohl")]
-    DaveGrohl,
     #[serde(rename = "Dave Rubin")]
     DaveRubin,
     #[serde(rename = "David Attenborough")]
@@ -4074,7 +4072,6 @@ impl std::fmt::Display for V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnum {
             V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnum::DaveChappelle => {
                 "Dave Chappelle"
             }
-            V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnum::DaveGrohl => "Dave Grohl",
             V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnum::DaveRubin => "Dave Rubin",
             V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnum::DavidAttenborough => {
                 "David Attenborough"
