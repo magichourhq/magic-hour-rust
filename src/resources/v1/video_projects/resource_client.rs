@@ -36,6 +36,52 @@ impl<'a> VideoProjectsClient<'a> {
         self.base_client.error_for_status("DELETE", response).await?;
         Ok(())
     }
+    /// List video projects
+    ///
+    /// Returns the authenticated account's video projects, newest first. Deleted videos are not included. Filter by status, for example `complete` for finished videos. To get download URLs, pass a project's `id` to Get video details. To fetch the next page, pass the response's next_cursor as cursor.
+    ///
+    /// GET /v1/video-projects
+    pub async fn list(
+        &mut self,
+        request: super::request_types::ListRequest,
+    ) -> crate::SdkResult<crate::models::V1VideoProjectsListResponse> {
+        let url = self.base_client.build_url("/v1/video-projects", None);
+        let mut builder = reqwest::Client::default().get(&url);
+        let mut queries = crate::core::params::QueryParams::default();
+        queries
+            .add_option(
+                "cursor",
+                &request.cursor,
+                crate::core::params::QueryStyle::Form,
+                true,
+            );
+        queries
+            .add_option(
+                "limit",
+                &request.limit,
+                crate::core::params::QueryStyle::Form,
+                true,
+            );
+        queries
+            .add_option(
+                "status",
+                &request.status,
+                crate::core::params::QueryStyle::Form,
+                true,
+            );
+        builder = builder.query(&queries.params);
+        builder = builder.header("x-sideko-sdk-language", "rust");
+        builder = self
+            .base_client
+            .apply_auths_to_builder(builder, &["bearerAuth"])
+            .await?;
+        let mut response = builder.send().await?;
+        response = self.base_client.error_for_status("GET", response).await?;
+        crate::core::response::process_json::<
+            crate::models::V1VideoProjectsListResponse,
+        >(response)
+            .await
+    }
     /// Get video details
     ///
     /// Check the progress of a video project. The `downloads` field is populated after a successful render.

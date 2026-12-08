@@ -196,6 +196,7 @@ let client = magic_hour::Client::default()
 
 - [delete](src/resources/v1/video_projects/README.md#delete) - Delete video
 - [get](src/resources/v1/video_projects/README.md#get) - Get video details
+- [list](src/resources/v1/video_projects/README.md#list) - List video projects
 
 ### [v1.video_to_video](src/resources/v1/video_to_video/README.md)
 
