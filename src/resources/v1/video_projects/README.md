@@ -28,6 +28,48 @@ let res = client
     .await;
 ```
 
+### List video projects <a name="list"></a>
+
+Returns the authenticated account's video projects, newest first. Deleted videos are not included. Filter by status, for example `complete` for finished videos. To get download URLs, pass a project's `id` to Get video details. To fetch the next page, pass the response's next_cursor as cursor.
+
+**API Endpoint**: `GET /v1/video-projects`
+
+#### Parameters
+
+| Parameter | Required | Description                                                        | Example                                   |
+| --------- | :------: | ------------------------------------------------------------------ | ----------------------------------------- |
+| `cursor`  |    ✗     | Opaque pagination cursor from the previous response's next_cursor. | `"string".to_string()`                    |
+| `limit`   |    ✗     | Maximum number of videos to return. Defaults to 20.                | `20`                                      |
+| `status`  |    ✗     | Only return videos with this status.                               | `V1VideoProjectsListStatusEnum::Complete` |
+
+#### Example Snippet
+
+```rust
+let client = magic_hour::Client::default()
+    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+let res = client
+    .v1()
+    .video_projects()
+    .list(magic_hour::resources::v1::video_projects::ListRequest {
+        limit: Some(20),
+        status: Some(magic_hour::models::V1VideoProjectsListStatusEnum::Complete),
+        ..Default::default()
+    })
+    .await;
+```
+
+#### Response
+
+##### Type
+
+[V1VideoProjectsListResponse](/src/models/v1_video_projects_list_response.rs)
+
+##### Example
+
+```rust
+V1VideoProjectsListResponse {items: vec![V1VideoProjectsListResponseItemsItem {created_at: "1970-01-01T00:00:00".to_string(), id: "cuid-example".to_string(), name: Some("Example Name".to_string()), status: V1VideoProjectsListResponseItemsItemStatusEnum::Complete, type_: "FACE_SWAP".to_string()}], next_cursor: Some("string".to_string())}
+```
+
 ### Get video details <a name="get"></a>
 
 Check the progress of a video project. The `downloads` field is populated after a successful render.
