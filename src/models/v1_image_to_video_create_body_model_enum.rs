@@ -2,6 +2,7 @@
 ///
 /// * `default`: automatically selects a model based on subscription tier, resolution and duration.
 /// * `gemini-omni-1.2`: Best for precise clips up to 15s, references, and high-resolution output.
+/// * `happywan`: Clips up to 45 seconds with native audio and end-frame control.
 /// * `kling-2.6`: Best for action, motion blur, and controlled camera moves.
 /// * `kling-3.0`: Best for cinematic stories, references, and optional audio.
 /// * `kling-4.0`: Create cinematic videos with image and video references and optional audio.
@@ -29,6 +30,8 @@ pub enum V1ImageToVideoCreateBodyModelEnum {
     GeminiOmni11,
     #[serde(rename = "gemini-omni-1.2")]
     GeminiOmni12,
+    #[serde(rename = "happywan")]
+    Happywan,
     #[serde(rename = "kling-1.6")]
     Kling16,
     #[serde(rename = "kling-2.5")]
@@ -80,6 +83,7 @@ impl std::fmt::Display for V1ImageToVideoCreateBodyModelEnum {
             V1ImageToVideoCreateBodyModelEnum::Default => "default",
             V1ImageToVideoCreateBodyModelEnum::GeminiOmni11 => "gemini-omni-1.1",
             V1ImageToVideoCreateBodyModelEnum::GeminiOmni12 => "gemini-omni-1.2",
+            V1ImageToVideoCreateBodyModelEnum::Happywan => "happywan",
             V1ImageToVideoCreateBodyModelEnum::Kling16 => "kling-1.6",
             V1ImageToVideoCreateBodyModelEnum::Kling25 => "kling-2.5",
             V1ImageToVideoCreateBodyModelEnum::Kling25Audio => "kling-2.5-audio",
