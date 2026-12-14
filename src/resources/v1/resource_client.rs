@@ -319,6 +319,13 @@ impl<'a> V1Client<'a> {
             self.base_client,
         )
     }
+    pub fn video_import(
+        &mut self,
+    ) -> crate::resources::v1::video_import::resource_client::VideoImportClient<'_> {
+        crate::resources::v1::video_import::resource_client::VideoImportClient::_new(
+            self.base_client,
+        )
+    }
     pub fn video_to_video(
         &mut self,
     ) -> crate::resources::v1::video_to_video::resource_client::VideoToVideoClient<'_> {
