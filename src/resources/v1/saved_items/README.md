@@ -41,5 +41,5 @@ let res = client
 ##### Example
 
 ```rust
-V1SavedItemsListResponse {items: vec![V1SavedItemsListResponseItemsItem {assets: vec![V1SavedItemsListResponseItemsItemAssetsItem {file_path: "saved-items/user-id/item-id/image.png".to_string(), is_primary: true, media_kind: V1SavedItemsListResponseItemsItemAssetsItemMediaKindEnum::Image, url: "http://www.example.com".to_string(), url_expires_at: "2026-09-17T00:00:00.000Z".to_string()}], id: "cuid-example".to_string(), name: Some("Alex".to_string()), type_: V1SavedItemsListResponseItemsItemTypeEnum::Character}], next_cursor: Some("string".to_string())}
+V1SavedItemsListResponse {items: vec![V1SavedItemsListResponseItemsItem {assets: vec![V1SavedItemsListResponseItemsItemAssetsItem {file_path: "saved-items/user-id/item-id/image.png".to_string(), is_primary: true, media_kind: V1SavedItemsListResponseItemsItemAssetsItemMediaKindEnum::Image, url: "http://www.example.com".to_string(), url_expires_at: "2026-09-17T00:00:00.000Z".to_string()}], file_path: Some("saved-items/user-id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg".to_string()), id: "cuid-example".to_string(), name: Some("Alex".to_string()), type_: V1SavedItemsListResponseItemsItemTypeEnum::Character}], next_cursor: Some("string".to_string())}
 ```

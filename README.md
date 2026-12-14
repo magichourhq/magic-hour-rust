@@ -192,6 +192,10 @@ let client = magic_hour::Client::default()
 
 - [create](src/resources/v1/text_to_video/README.md#create) - Text-to-Video
 
+### [v1.video_import](src/resources/v1/video_import/README.md)
+
+- [create](src/resources/v1/video_import/README.md#create) - Import Video
+
 ### [v1.video_projects](src/resources/v1/video_projects/README.md)
 
 - [delete](src/resources/v1/video_projects/README.md#delete) - Delete video

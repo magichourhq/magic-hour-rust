@@ -15,7 +15,8 @@ async fn test_create_200_success_all_params() {
                 image_file_path: Some("string".to_string()),
                 image_file_paths: Some(
                     vec![
-                        "api-assets/id/1234.png".to_string(), "api-assets/id/1235.png"
+                        "api-assets/id/1234.png".to_string(),
+                        "saved-items/user-id/item-id/collage-3c1b71cc-4a48-44f9-9230-a2870083ea12.jpg"
                         .to_string()
                     ],
                 ),
