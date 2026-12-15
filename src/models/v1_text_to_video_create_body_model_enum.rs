@@ -44,6 +44,8 @@ pub enum V1TextToVideoCreateBodyModelEnum {
     Kling30,
     #[serde(rename = "kling-4.0")]
     Kling40,
+    #[serde(rename = "kling-4.5-preview")]
+    Kling45Preview,
     #[serde(rename = "ltx-2")]
     Ltx2,
     #[serde(rename = "ltx-2.3")]
@@ -90,6 +92,7 @@ impl std::fmt::Display for V1TextToVideoCreateBodyModelEnum {
             V1TextToVideoCreateBodyModelEnum::Kling26 => "kling-2.6",
             V1TextToVideoCreateBodyModelEnum::Kling30 => "kling-3.0",
             V1TextToVideoCreateBodyModelEnum::Kling40 => "kling-4.0",
+            V1TextToVideoCreateBodyModelEnum::Kling45Preview => "kling-4.5-preview",
             V1TextToVideoCreateBodyModelEnum::Ltx2 => "ltx-2",
             V1TextToVideoCreateBodyModelEnum::Ltx23 => "ltx-2.3",
             V1TextToVideoCreateBodyModelEnum::Ltx25 => "ltx-2.5",
