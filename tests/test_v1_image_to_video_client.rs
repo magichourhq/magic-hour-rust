@@ -16,7 +16,7 @@ async fn test_create_200_success_all_params() {
             end_seconds: 5.0,
             height: magic_hour::Patch::new(123),
             model: Some(magic_hour::models::V1ImageToVideoCreateBodyModelEnum::Ltx25),
-            name: Some("My Image To Video video".to_string()),
+            name: Some("My Image to Video video".to_string()),
             resolution: Some(
                 magic_hour::models::V1ImageToVideoCreateBodyResolutionEnum::Enum480p,
             ),
