@@ -14,7 +14,7 @@ async fn test_create_200_success_all_params() {
             audio: Some(true),
             end_seconds: 5.0,
             model: Some(magic_hour::models::V1TextToVideoCreateBodyModelEnum::Ltx25),
-            name: Some("My Text To Video video".to_string()),
+            name: Some("My Text to Video video".to_string()),
             orientation: Some(
                 magic_hour::models::V1TextToVideoCreateBodyOrientationEnum::Landscape,
             ),
