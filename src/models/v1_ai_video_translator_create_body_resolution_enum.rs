@@ -1,4 +1,4 @@
-/// Output video resolution. Defaults to 480p. 720p and 1080p require a paid plan.
+/// Output video resolution. Defaults to 480p. 720p and 1080p require a paid account.
 #[derive(serde::Serialize, serde::Deserialize, Debug, Default, Clone)]
 pub enum V1AiVideoTranslatorCreateBodyResolutionEnum {
     #[default]

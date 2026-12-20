@@ -11,12 +11,15 @@ pub struct V1LipSyncCreateBody {
     #[serde(default)]
     #[serde(skip_serializing_if = "crate::core::patch::Patch::is_undefined")]
     pub height: crate::core::patch::Patch<i64>,
-    /// Defines the maximum FPS (frames per second) for the output video. If the input video's FPS is lower than this limit, the output video will retain the input FPS. This is useful for reducing unnecessary frame usage in scenarios where high FPS is not required.
+    /// Caps the output frame rate. This does not change the price.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub max_fps_limit: Option<f64>,
     /// Give your video a custom name for easy identification.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    /// Defaults to 480p. 720p and higher require a paid account. Each started second is billed at the selected resolution. The source video limits output resolution.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub resolution: Option<crate::models::V1LipSyncCreateBodyResolutionEnum>,
     /// Start time of your clip (seconds). Must be ≥ 0.
     pub start_seconds: f64,
     /// Attributes used to dictate the style of the output

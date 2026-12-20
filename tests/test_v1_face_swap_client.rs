@@ -27,6 +27,9 @@ async fn test_create_200_success_all_params() {
             end_seconds: 5.0,
             height: magic_hour::Patch::new(123),
             name: Some("My Face Swap video".to_string()),
+            resolution: Some(
+                magic_hour::models::V1FaceSwapCreateBodyResolutionEnum::Enum480p,
+            ),
             start_seconds: 0.0,
             style: Some(magic_hour::models::V1FaceSwapCreateBodyStyle {
                 version: Some(

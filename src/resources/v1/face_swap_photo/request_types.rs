@@ -6,4 +6,7 @@ pub struct CreateRequest {
     /// Give your image a custom name for easy identification.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    /// 1k and higher require a paid account. Omit this field to keep the default resolution limit and flat rate.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub resolution: Option<crate::models::V1FaceSwapPhotoCreateBodyResolutionEnum>,
 }

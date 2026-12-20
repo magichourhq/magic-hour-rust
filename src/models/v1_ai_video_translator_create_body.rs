@@ -8,7 +8,7 @@ pub struct V1AiVideoTranslatorCreateBody {
     /// Give your video a custom name for easy identification.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    /// Output video resolution. Defaults to 480p. 720p and 1080p require a paid plan.
+    /// Output video resolution. Defaults to 480p. 720p and 1080p require a paid account.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resolution: Option<crate::models::V1AiVideoTranslatorCreateBodyResolutionEnum>,
     /// Start time of your clip (seconds). Must be ≥ 0.

@@ -1,5 +1,5 @@
 {
-  "id": "66755f45-abef-435a-a5ef-72ea316a0906",
+  "id": "d0c58b77-5a6b-4e71-99fd-b86e4e584e38",
   "tracked_paths": [
     {
       "editable": true,
@@ -671,6 +671,10 @@
     },
     {
       "editable": false,
+      "path": "src/models/v1_face_swap_create_body_resolution_enum.rs"
+    },
+    {
+      "editable": false,
       "path": "src/models/v1_face_swap_create_body_style.rs"
     },
     {
@@ -696,6 +700,10 @@
     {
       "editable": false,
       "path": "src/models/v1_face_swap_photo_create_body_assets_face_swap_mode_enum.rs"
+    },
+    {
+      "editable": false,
+      "path": "src/models/v1_face_swap_photo_create_body_resolution_enum.rs"
     },
     {
       "editable": false,
@@ -728,6 +736,10 @@
     {
       "editable": false,
       "path": "src/models/v1_head_swap_create_body_assets.rs"
+    },
+    {
+      "editable": false,
+      "path": "src/models/v1_head_swap_create_body_resolution_enum.rs"
     },
     {
       "editable": false,
@@ -800,6 +812,10 @@
     {
       "editable": false,
       "path": "src/models/v1_lip_sync_create_body_assets_video_source_enum.rs"
+    },
+    {
+      "editable": false,
+      "path": "src/models/v1_lip_sync_create_body_resolution_enum.rs"
     },
     {
       "editable": false,
