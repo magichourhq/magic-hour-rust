@@ -26,7 +26,7 @@ pub struct CreateRequest {
     ///
     #[serde(skip_serializing_if = "Option::is_none")]
     pub audio: Option<bool>,
-    /// The total duration of the output video in seconds. Supported durations depend on the chosen model:
+    /// Output duration in seconds. On Free, choose up to 10 seconds unless you've bought a qualifying credit pack or completed an Auto Reload. The selected model must also support the duration.
     ///
     /// * **`gemini-omni-1.2`**: any integer from 3 to 15
     /// * **`happywan`**: any integer from 2 to 45
@@ -55,7 +55,7 @@ pub struct CreateRequest {
     pub height: crate::core::patch::Patch<i64>,
     /// The AI model to use for video generation.
     ///
-    /// * `default`: automatically selects a model based on subscription tier, resolution and duration.
+    /// * `default`: selects a model based on your account's model access, resolution, and duration. A qualifying credit pack purchase or a successful Auto Reload gives a Free account Creator-level model access.
     /// * `gemini-omni-1.2`: Best for precise clips up to 15s, references, and high-resolution output.
     /// * `happywan`: Clips up to 45 seconds with native audio and end-frame control.
     /// * `kling-2.6`: Best for action, motion blur, and controlled camera moves.
@@ -82,8 +82,8 @@ pub struct CreateRequest {
     /// Give your video a custom name for easy identification.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    /// Controls the output video resolution. With no resolution or legacy quality override, Free requests use `480p` when `model` is omitted or set to `default`. Other requests default to `720p`.
-    /// When you choose a specific model on Free, pass `480p` explicitly for a model that supports it.
+    /// If you omit the resolution and legacy quality settings, the API uses `720p` or the model's fallback. On Free before a qualifying credit pack purchase or successful Auto Reload, omitting `model` or setting it to `default` uses `480p` instead.
+    /// If you select a model, specify a resolution your account and model support, such as `480p` for `ltx-2.5`.
     ///
     /// * **`gemini-omni-1.2`**: Supports 360p, 720p, 1080p, 4k.
     /// * **`happywan`**: Supports 480p, 720p, 1080p.

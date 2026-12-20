@@ -26,6 +26,7 @@ impl<'a> FaceSwapClient<'a> {
                 &crate::models::V1FaceSwapCreateBody {
                     height: request.height,
                     name: request.name,
+                    resolution: request.resolution,
                     style: request.style,
                     width: request.width,
                     assets: request.assets,

@@ -14,6 +14,9 @@ pub struct V1FaceSwapCreateBody {
     /// Give your video a custom name for easy identification.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    /// Defaults to 480p. 720p and higher require a paid account. Each started second is billed at the selected resolution. The source video limits output resolution.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub resolution: Option<crate::models::V1FaceSwapCreateBodyResolutionEnum>,
     /// Start time of your clip (seconds). Must be ≥ 0.
     pub start_seconds: f64,
     /// Style of the face swap video.
