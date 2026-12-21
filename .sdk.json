@@ -18,35 +18,35 @@
       "path": "src/client.rs"
     },
     {
-      "editable": false,
+      "editable": true,
       "path": "src/core/auth.rs"
     },
     {
-      "editable": false,
+      "editable": true,
       "path": "src/core/base_client.rs"
     },
     {
-      "editable": false,
+      "editable": true,
       "path": "src/core/error.rs"
     },
     {
-      "editable": false,
+      "editable": true,
       "path": "src/core/mod.rs"
     },
     {
-      "editable": false,
+      "editable": true,
       "path": "src/core/params.rs"
     },
     {
-      "editable": false,
+      "editable": true,
       "path": "src/core/patch.rs"
     },
     {
-      "editable": false,
+      "editable": true,
       "path": "src/core/response.rs"
     },
     {
-      "editable": false,
+      "editable": true,
       "path": "src/core/upload_file.rs"
     },
     {
