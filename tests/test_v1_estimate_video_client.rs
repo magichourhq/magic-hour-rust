@@ -13,6 +13,7 @@ async fn test_list_200_success_all_params() {
             tool: magic_hour::models::V1EstimateVideoListToolEnum::ImageToVideo,
             audio: Some(true),
             has_video_reference: Some(true),
+            mode: Some(magic_hour::models::V1EstimateVideoListModeEnum::Animate),
             model: Some("kling-3.0".to_string()),
             resolution: Some("720p".to_string()),
             start_seconds: Some(123.45),

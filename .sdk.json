@@ -1,5 +1,5 @@
 {
-  "id": "d9ce519c-bcd6-4379-81df-0db80e2cb9f5",
+  "id": "c3f693be-0a23-460c-91a9-39fe55e586de",
   "tracked_paths": [
     {
       "editable": true,
@@ -612,6 +612,10 @@
     {
       "editable": false,
       "path": "src/models/v1_estimate_image_list_tool_enum.rs"
+    },
+    {
+      "editable": false,
+      "path": "src/models/v1_estimate_video_list_mode_enum.rs"
     },
     {
       "editable": false,

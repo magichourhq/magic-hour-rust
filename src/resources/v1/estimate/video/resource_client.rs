@@ -44,6 +44,13 @@ impl<'a> VideoClient<'a> {
             );
         queries
             .add_option(
+                "mode",
+                &request.mode,
+                crate::core::params::QueryStyle::Form,
+                true,
+            );
+        queries
+            .add_option(
                 "model",
                 &request.model,
                 crate::core::params::QueryStyle::Form,
