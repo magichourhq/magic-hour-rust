@@ -11,6 +11,9 @@ pub struct ListRequest {
     /// Whether any of the create request's `references` is a video. Used by `text-to-video`. Defaults to `false`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub has_video_reference: Option<bool>,
+    /// The `style.mode` of the create request. Used by `character-replace`. Defaults to `replace`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mode: Option<crate::models::V1EstimateVideoListModeEnum>,
     /// The `model` of the create request. Used by `image-to-video`, `text-to-video`, `ai-ugc-ad`, `ai-video-editor`, `character-replace`. `image-to-video` and `text-to-video` default to `default`, the model the create request picks for your plan, resolution and duration. For `ai-video-editor`, omit the model or pass `default` to price the plan default.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub model: Option<String>,
