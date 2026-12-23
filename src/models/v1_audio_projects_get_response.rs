@@ -7,6 +7,9 @@ pub struct V1AudioProjectsGetResponse {
     /// If an error occurred while generating the audio, credits will be refunded and this field will be updated to include the refund.
     pub credits_charged: i64,
     pub downloads: Vec<crate::models::V1AudioProjectsGetResponseDownloadsItem>,
+    /// Measured duration in seconds of the completed audio. Omitted when no measurement is available.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub duration_seconds: Option<f64>,
     /// Whether this resource is active. If false, it is deleted.
     pub enabled: bool,
     /// In the case of an error, this object will contain the error encountered during video render
