@@ -6,7 +6,7 @@ pub enum Error {
     Request(#[from] reqwest::Error),
     #[error("API returned JSON that did not match expected type")]
     DeserializeJson(serde_json::Error, String),
-    #[error("API returned an error status: {} ({} {})", .0.status, .0.method, .0.url)]
+    #[error("API returned an error status: {} ({} {}){}", .0.status, .0.method, .0.url, .0.reason())]
     Api(ApiError),
     #[error("API returned an unexpected content type")]
     ContentType(ApiError),
@@ -35,6 +35,14 @@ impl ApiError {
             method: method.into(),
         }
     }
+    /// The API's own `message`, ready to add to the end of the error text
+    fn reason(&self) -> String {
+        self.json::<serde_json::Value>()
+            .ok()
+            .and_then(|body| Some(format!(": {}", body.get("message")?.as_str()?)))
+            .unwrap_or_default()
+    }
+
     pub fn json<T: serde::de::DeserializeOwned>(&self) -> Result<T, serde_json::Error> {
         serde_json::from_slice(&self.content)
     }
