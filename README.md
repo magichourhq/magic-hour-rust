@@ -12,16 +12,73 @@ If you have any questions, please reach out to us via [discord](https://discord.
 
 ```
 cargo add magic_hour
+cargo add tokio --features full
 ```
 
 ## Usage
 
-```rust
-use magic_hour;
+[Generate an API key](https://magichour.ai/developer), then save this as `src/main.rs`:
 
-let client = magic_hour::Client::default()
-    // generate your API Key at https://magichour.ai/developer
-    .with_bearer_auth("my api token");
+```rust
+use magic_hour::models::{
+    V1TextToVideoCreateBodyAspectRatioEnum, V1TextToVideoCreateBodyModelEnum,
+    V1TextToVideoCreateBodyResolutionEnum, V1TextToVideoCreateBodyStyle,
+    V1VideoProjectsGetResponseStatusEnum as Status,
+};
+use magic_hour::resources::v1::{text_to_video, video_projects};
+
+#[tokio::main]
+async fn main() {
+    let token = std::env::var("API_TOKEN").expect("API_TOKEN is not set");
+    let mut client = magic_hour::Client::default().with_bearer_auth(&token);
+
+    let project = client
+        .v1()
+        .text_to_video()
+        .create(text_to_video::CreateRequest {
+            name: Some("Text to Video quickstart".to_string()),
+            model: Some(V1TextToVideoCreateBodyModelEnum::MinimaxH3),
+            resolution: Some(V1TextToVideoCreateBodyResolutionEnum::Enum480p),
+            aspect_ratio: Some(V1TextToVideoCreateBodyAspectRatioEnum::Enum169),
+            end_seconds: 5.0,
+            style: V1TextToVideoCreateBodyStyle {
+                prompt: "a dog running through a meadow".to_string(),
+                ..Default::default()
+            },
+            ..Default::default()
+        })
+        .await
+        .expect("could not create the video");
+    println!("Project ID: {}", project.id);
+
+    // Rendering takes a while, so check until the project finishes.
+    loop {
+        let video = client
+            .v1()
+            .video_projects()
+            .get(video_projects::GetRequest {
+                id: project.id.clone(),
+            })
+            .await
+            .expect("could not get the video");
+        println!("Status: {}", video.status);
+
+        match video.status {
+            Status::Complete => {
+                println!("Download URL: {}", video.downloads[0].url);
+                break;
+            }
+            Status::Error | Status::Canceled => std::process::exit(1),
+            _ => tokio::time::sleep(std::time::Duration::from_secs(5)).await,
+        }
+    }
+}
+```
+
+Run it to get the video's download URL:
+
+```sh
+API_TOKEN="your-api-key" cargo run
 ```
 
 > [!WARNING]
