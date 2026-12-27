@@ -3,7 +3,7 @@
 pub struct CreateRequest {
     /// Provide the assets for face swap. For video, The `video_source` field determines whether `video_file_path` or `youtube_url` field is used
     pub assets: crate::models::V1FaceSwapCreateBodyAssets,
-    /// End time of your clip (seconds). Must be greater than start_seconds.
+    /// End time of your clip (seconds). Must be greater than start_seconds and no later than the end of the video.
     pub end_seconds: f64,
     /// `height` is deprecated and no longer influences the output video's resolution.
     ///

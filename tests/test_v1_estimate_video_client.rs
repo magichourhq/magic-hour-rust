@@ -12,6 +12,7 @@ async fn test_list_200_success_all_params() {
             end_seconds: 5.0,
             tool: magic_hour::models::V1EstimateVideoListToolEnum::ImageToVideo,
             audio: Some(true),
+            has_references: Some(true),
             has_video_reference: Some(true),
             mode: Some(magic_hour::models::V1EstimateVideoListModeEnum::Animate),
             model: Some("kling-3.0".to_string()),

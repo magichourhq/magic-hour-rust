@@ -8,6 +8,9 @@ pub struct ListRequest {
     /// The `audio` of the create request. Used by `image-to-video`, `text-to-video`. Defaults to `false`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub audio: Option<bool>,
+    /// Whether the create request sends `references`. If any is a video, set `has_video_reference` instead, which implies this and prices the video input. Used by `text-to-video`, where it can change the model that `default` selects. Defaults to `false`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub has_references: Option<bool>,
     /// Whether any of the create request's `references` is a video. Used by `text-to-video`. Defaults to `false`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub has_video_reference: Option<bool>,
