@@ -24,7 +24,7 @@ async fn test_create_200_success_all_params() {
             },
             name: Some("My Face Swap image".to_string()),
             resolution: Some(
-                magic_hour::models::V1FaceSwapPhotoCreateBodyResolutionEnum::Enum1k,
+                magic_hour::models::V1FaceSwapPhotoCreateBodyResolutionEnum::Enum640px,
             ),
         })
         .await;

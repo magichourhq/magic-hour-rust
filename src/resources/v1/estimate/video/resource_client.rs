@@ -37,6 +37,13 @@ impl<'a> VideoClient<'a> {
             );
         queries
             .add_option(
+                "has_references",
+                &request.has_references,
+                crate::core::params::QueryStyle::Form,
+                true,
+            );
+        queries
+            .add_option(
                 "has_video_reference",
                 &request.has_video_reference,
                 crate::core::params::QueryStyle::Form,
