@@ -19,13 +19,14 @@ Get the credits an audio create request charges. Pass `tool` and the required fi
 #### Example Snippet
 
 ```rust
-let client = magic_hour::Client::default()
+let mut client = magic_hour::Client::default()
     .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
 let res = client
     .v1()
     .estimate()
     .audio()
     .list(magic_hour::resources::v1::estimate::audio::ListRequest {
+        character_count: Some(120),
         tool: magic_hour::models::V1EstimateAudioListToolEnum::AiVoiceGenerator,
         ..Default::default()
     })
@@ -41,5 +42,5 @@ let res = client
 ##### Example
 
 ```rust
-V1EstimateAudioListResponse {estimated_credits: 150}
+V1EstimateAudioListResponse {estimated_credits: 12}
 ```
