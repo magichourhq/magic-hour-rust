@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` path with your uploaded file path.
+
 ### AI Image Upscaler <a name="create"></a>
 
 Upscale your image using AI. Each 2x upscale costs 50 credits for balanced/creative modes, and 25 credits for preserve. 4x upscale costs 200 and 100 credits respectively.
@@ -24,25 +26,30 @@ Upscale your image using AI. Each 2x upscale costs 50 credits for balanced/creat
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .ai_image_upscaler()
-    .create(magic_hour::resources::v1::ai_image_upscaler::CreateRequest {
-        assets: magic_hour::models::V1AiImageUpscalerCreateBodyAssets {
-            image_file_path: "api-assets/id/1234.png".to_string(),
-        },
-        name: Some("My Image Upscaler image".to_string()),
-        scale_factor: 2.0,
-        style: Some(magic_hour::models::V1AiImageUpscalerCreateBodyStyle {
-            mode: Some(
-                magic_hour::models::V1AiImageUpscalerCreateBodyStyleModeEnum::Preserve,
-            ),
-            ..Default::default()
-        }),
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .ai_image_upscaler()
+        .create(magic_hour::resources::v1::ai_image_upscaler::CreateRequest {
+            assets: magic_hour::models::V1AiImageUpscalerCreateBodyAssets {
+                image_file_path: "api-assets/id/1234.png".to_string(),
+            },
+            name: Some("My Image Upscaler image".to_string()),
+            scale_factor: 2.0,
+            style: Some(magic_hour::models::V1AiImageUpscalerCreateBodyStyle {
+                mode: Some(
+                    magic_hour::models::V1AiImageUpscalerCreateBodyStyleModeEnum::Preserve,
+                ),
+                ..Default::default()
+            }),
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

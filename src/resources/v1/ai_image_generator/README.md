@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`.
+
 ### AI Image Generator <a name="create"></a>
 
 Create an AI image with advanced model selection and quality controls.
@@ -26,33 +28,38 @@ Create an AI image with advanced model selection and quality controls.
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .ai_image_generator()
-    .create(magic_hour::resources::v1::ai_image_generator::CreateRequest {
-        aspect_ratio: Some(
-            magic_hour::models::V1AiImageGeneratorCreateBodyAspectRatioEnum::Enum11,
-        ),
-        image_count: 1,
-        model: Some(
-            magic_hour::models::V1AiImageGeneratorCreateBodyModelEnum::ZImageTurbo,
-        ),
-        name: Some("My AI Image image".to_string()),
-        resolution: Some(
-            magic_hour::models::V1AiImageGeneratorCreateBodyResolutionEnum::Enum640px,
-        ),
-        style: magic_hour::models::V1AiImageGeneratorCreateBodyStyle {
-            prompt: "Cool image".to_string(),
-            tool: Some(
-                magic_hour::models::V1AiImageGeneratorCreateBodyStyleToolEnum::AiAnimeGenerator,
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .ai_image_generator()
+        .create(magic_hour::resources::v1::ai_image_generator::CreateRequest {
+            aspect_ratio: Some(
+                magic_hour::models::V1AiImageGeneratorCreateBodyAspectRatioEnum::Enum11,
             ),
+            image_count: 1,
+            model: Some(
+                magic_hour::models::V1AiImageGeneratorCreateBodyModelEnum::ZImageTurbo,
+            ),
+            name: Some("My AI Image image".to_string()),
+            resolution: Some(
+                magic_hour::models::V1AiImageGeneratorCreateBodyResolutionEnum::Enum640px,
+            ),
+            style: magic_hour::models::V1AiImageGeneratorCreateBodyStyle {
+                prompt: "Cool image".to_string(),
+                tool: Some(
+                    magic_hour::models::V1AiImageGeneratorCreateBodyStyleToolEnum::AiAnimeGenerator,
+                ),
+                ..Default::default()
+            },
             ..Default::default()
-        },
-        ..Default::default()
-    })
-    .await;
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

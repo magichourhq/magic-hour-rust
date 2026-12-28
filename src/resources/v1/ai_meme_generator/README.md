@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`.
+
 ### AI Meme Generator <a name="create"></a>
 
 Create an AI generated meme. Each meme costs 10 credits.
@@ -21,20 +23,25 @@ Create an AI generated meme. Each meme costs 10 credits.
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .ai_meme_generator()
-    .create(magic_hour::resources::v1::ai_meme_generator::CreateRequest {
-        name: Some("My Funny Meme".to_string()),
-        style: magic_hour::models::V1AiMemeGeneratorCreateBodyStyle {
-            search_web: Some(false),
-            template: magic_hour::models::V1AiMemeGeneratorCreateBodyStyleTemplateEnum::DrakeHotlineBling,
-            topic: "When the code finally works".to_string(),
-        },
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .ai_meme_generator()
+        .create(magic_hour::resources::v1::ai_meme_generator::CreateRequest {
+            name: Some("My Funny Meme".to_string()),
+            style: magic_hour::models::V1AiMemeGeneratorCreateBodyStyle {
+                search_web: Some(false),
+                template: magic_hour::models::V1AiMemeGeneratorCreateBodyStyleTemplateEnum::DrakeHotlineBling,
+                topic: "When the code finally works".to_string(),
+            },
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

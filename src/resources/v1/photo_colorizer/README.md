@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` path with your uploaded file path.
+
 ### Photo Colorizer <a name="create"></a>
 
 Colorize image. Each image costs 10 credits.
@@ -19,18 +21,23 @@ Colorize image. Each image costs 10 credits.
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .photo_colorizer()
-    .create(magic_hour::resources::v1::photo_colorizer::CreateRequest {
-        assets: magic_hour::models::V1PhotoColorizerCreateBodyAssets {
-            image_file_path: "api-assets/id/1234.png".to_string(),
-        },
-        name: Some("My Photo Colorizer image".to_string()),
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .photo_colorizer()
+        .create(magic_hour::resources::v1::photo_colorizer::CreateRequest {
+            assets: magic_hour::models::V1PhotoColorizerCreateBodyAssets {
+                image_file_path: "api-assets/id/1234.png".to_string(),
+            },
+            name: Some("My Photo Colorizer image".to_string()),
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

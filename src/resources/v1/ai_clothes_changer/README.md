@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` paths with your uploaded file paths.
+
 ### AI Clothes Changer <a name="create"></a>
 
 Change outfits in photos in seconds with just a photo reference. Each photo costs 25 credits.
@@ -21,22 +23,27 @@ Change outfits in photos in seconds with just a photo reference. Each photo cost
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .ai_clothes_changer()
-    .create(magic_hour::resources::v1::ai_clothes_changer::CreateRequest {
-        assets: magic_hour::models::V1AiClothesChangerCreateBodyAssets {
-            garment_file_path: "api-assets/id/outfit.png".to_string(),
-            garment_type: Some(
-                magic_hour::models::V1AiClothesChangerCreateBodyAssetsGarmentTypeEnum::EntireOutfit,
-            ),
-            person_file_path: "api-assets/id/model.png".to_string(),
-        },
-        name: Some("My Clothes Changer image".to_string()),
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .ai_clothes_changer()
+        .create(magic_hour::resources::v1::ai_clothes_changer::CreateRequest {
+            assets: magic_hour::models::V1AiClothesChangerCreateBodyAssets {
+                garment_file_path: "api-assets/id/outfit.png".to_string(),
+                garment_type: Some(
+                    magic_hour::models::V1AiClothesChangerCreateBodyAssetsGarmentTypeEnum::EntireOutfit,
+                ),
+                person_file_path: "api-assets/id/model.png".to_string(),
+            },
+            name: Some("My Clothes Changer image".to_string()),
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response
