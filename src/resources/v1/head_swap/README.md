@@ -28,21 +28,18 @@ Swap a head onto a body image. Images start at 10 credits. Cost depends on the s
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut client = magic_hour::Client::default()
         .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-    let res = client
-        .v1()
-        .head_swap()
-        .create(magic_hour::resources::v1::head_swap::CreateRequest {
-            assets: magic_hour::models::V1HeadSwapCreateBodyAssets {
-                body_file_path: "api-assets/id/1234.png".to_string(),
-                head_file_path: "api-assets/id/5678.png".to_string(),
-            },
-            name: Some("My Head Swap image".to_string()),
-            resolution: Some(
-                magic_hour::models::V1HeadSwapCreateBodyResolutionEnum::Enum1k,
-            ),
-            ..Default::default()
-        })
-        .await;
+    let request = magic_hour::resources::v1::head_swap::CreateRequest {
+        assets: magic_hour::models::V1HeadSwapCreateBodyAssets {
+            body_file_path: "api-assets/id/1234.png".to_string(),
+            head_file_path: "api-assets/id/5678.png".to_string(),
+        },
+        name: Some("My Head Swap image".to_string()),
+        resolution: Some(
+            magic_hour::models::V1HeadSwapCreateBodyResolutionEnum::Enum1k,
+        ),
+        ..Default::default()
+    };
+    let res = client.v1().head_swap().create(request).await;
     println!("{:?}", res?);
     Ok(())
 }

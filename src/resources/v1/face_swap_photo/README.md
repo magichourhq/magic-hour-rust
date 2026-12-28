@@ -29,24 +29,21 @@ Create a face swap photo. Photos start at 10 credits. Cost depends on the select
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut client = magic_hour::Client::default()
         .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-    let res = client
-        .v1()
-        .face_swap_photo()
-        .create(magic_hour::resources::v1::face_swap_photo::CreateRequest {
-            assets: magic_hour::models::V1FaceSwapPhotoCreateBodyAssets {
-                face_swap_mode: Some(
-                    magic_hour::models::V1FaceSwapPhotoCreateBodyAssetsFaceSwapModeEnum::AllFaces,
-                ),
-                source_file_path: Some("api-assets/id/1234.png".to_string()),
-                target_file_path: "api-assets/id/1234.png".to_string(),
-                ..Default::default()
-            },
-            name: Some("My Face Swap image".to_string()),
-            resolution: Some(
-                magic_hour::models::V1FaceSwapPhotoCreateBodyResolutionEnum::Enum1k,
+    let request = magic_hour::resources::v1::face_swap_photo::CreateRequest {
+        assets: magic_hour::models::V1FaceSwapPhotoCreateBodyAssets {
+            face_swap_mode: Some(
+                magic_hour::models::V1FaceSwapPhotoCreateBodyAssetsFaceSwapModeEnum::AllFaces,
             ),
-        })
-        .await;
+            source_file_path: Some("api-assets/id/1234.png".to_string()),
+            target_file_path: "api-assets/id/1234.png".to_string(),
+            ..Default::default()
+        },
+        name: Some("My Face Swap image".to_string()),
+        resolution: Some(
+            magic_hour::models::V1FaceSwapPhotoCreateBodyResolutionEnum::Enum1k,
+        ),
+    };
+    let res = client.v1().face_swap_photo().create(request).await;
     println!("{:?}", res?);
     Ok(())
 }
