@@ -75,10 +75,17 @@ async fn main() {
 }
 ```
 
-Run it to get the video's download URL:
+Run this in Bash. It uses your exported `API_TOKEN` or prompts for your key without displaying it. This creates a video, uses credits, and prints a download URL.
 
-```sh
-API_TOKEN="your-api-key" cargo run
+```bash
+(
+  if [ -z "${API_TOKEN:-}" ]; then
+    printf 'Magic Hour API key: ' >&2
+    IFS= read -rs API_TOKEN
+    printf '\n' >&2
+  fi
+  API_TOKEN="${API_TOKEN:?An API key is required}" cargo run
+)
 ```
 
 > [!WARNING]
