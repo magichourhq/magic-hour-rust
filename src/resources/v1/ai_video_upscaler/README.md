@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` path with your uploaded file path.
+
 ### AI Video Upscaler <a name="create"></a>
 
 **What this API does**
@@ -46,21 +48,26 @@ For detailed examples, see the [product page](https://magichour.ai/products/vide
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .ai_video_upscaler()
-    .create(magic_hour::resources::v1::ai_video_upscaler::CreateRequest {
-        assets: magic_hour::models::V1AiVideoUpscalerCreateBodyAssets {
-            video_file_path: "api-assets/id/1234.mp4".to_string(),
-        },
-        end_seconds: 5.0,
-        name: Some("My Video Upscaler video".to_string()),
-        resolution: magic_hour::models::V1AiVideoUpscalerCreateBodyResolutionEnum::Enum1080p,
-        start_seconds: Some(0.0),
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .ai_video_upscaler()
+        .create(magic_hour::resources::v1::ai_video_upscaler::CreateRequest {
+            assets: magic_hour::models::V1AiVideoUpscalerCreateBodyAssets {
+                video_file_path: "api-assets/id/1234.mp4".to_string(),
+            },
+            end_seconds: 5.0,
+            name: Some("My Video Upscaler video".to_string()),
+            resolution: magic_hour::models::V1AiVideoUpscalerCreateBodyResolutionEnum::Enum1080p,
+            start_seconds: Some(0.0),
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

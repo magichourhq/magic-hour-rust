@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` paths with your uploaded file paths.
+
 ### Audio-to-Video <a name="create"></a>
 
 **What this API does**
@@ -49,25 +51,30 @@ For detailed examples, see the [product page](https://magichour.ai/products/audi
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .audio_to_video()
-    .create(magic_hour::resources::v1::audio_to_video::CreateRequest {
-        assets: magic_hour::models::V1AudioToVideoCreateBodyAssets {
-            audio_file_path: "api-assets/id/1234.mp3".to_string(),
-            image_file_path: Some("api-assets/id/1234.png".to_string()),
-        },
-        end_seconds: 5.0,
-        name: Some("My Audio to Video video".to_string()),
-        resolution: Some(
-            magic_hour::models::V1AudioToVideoCreateBodyResolutionEnum::Enum480p,
-        ),
-        start_seconds: Some(0.0),
-        ..Default::default()
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .audio_to_video()
+        .create(magic_hour::resources::v1::audio_to_video::CreateRequest {
+            assets: magic_hour::models::V1AudioToVideoCreateBodyAssets {
+                audio_file_path: "api-assets/id/1234.mp3".to_string(),
+                image_file_path: Some("api-assets/id/1234.png".to_string()),
+            },
+            end_seconds: 5.0,
+            name: Some("My Audio to Video video".to_string()),
+            resolution: Some(
+                magic_hour::models::V1AudioToVideoCreateBodyResolutionEnum::Enum480p,
+            ),
+            start_seconds: Some(0.0),
+            ..Default::default()
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

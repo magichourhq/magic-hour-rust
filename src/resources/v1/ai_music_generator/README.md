@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`.
+
 ### AI Music Generator <a name="create"></a>
 
 Generate music from a description, with optional custom lyrics or instrumental-only output. Costs 1 credits per requested second. Returns a project ID; poll GET /v1/audio-projects/{id} for status and downloads.
@@ -23,23 +25,28 @@ Generate music from a description, with optional custom lyrics or instrumental-o
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .ai_music_generator()
-    .create(magic_hour::resources::v1::ai_music_generator::CreateRequest {
-        duration: 120,
-        name: Some("My Music Generator audio".to_string()),
-        style: magic_hour::models::V1AiMusicGeneratorCreateBodyStyle {
-            instrumental: Some(false),
-            lyrics: Some("City lights are fading...".to_string()),
-            prompt: "Dreamy synthwave with warm bass and soft vocals".to_string(),
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .ai_music_generator()
+        .create(magic_hour::resources::v1::ai_music_generator::CreateRequest {
+            duration: 120,
+            name: Some("My Music Generator audio".to_string()),
+            style: magic_hour::models::V1AiMusicGeneratorCreateBodyStyle {
+                instrumental: Some(false),
+                lyrics: Some("City lights are fading...".to_string()),
+                prompt: "Dreamy synthwave with warm bass and soft vocals".to_string(),
+                ..Default::default()
+            },
             ..Default::default()
-        },
-        ..Default::default()
-    })
-    .await;
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

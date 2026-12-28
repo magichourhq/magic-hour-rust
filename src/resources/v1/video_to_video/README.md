@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` path with your uploaded file path.
+
 ### Video-to-Video <a name="create"></a>
 
 **What this API does**
@@ -66,43 +68,48 @@ V3 supports up to 1,200 output frames for square videos and 800 otherwise.
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .video_to_video()
-    .create(magic_hour::resources::v1::video_to_video::CreateRequest {
-        assets: magic_hour::models::V1VideoToVideoCreateBodyAssets {
-            video_file_path: Some("api-assets/id/1234.mp4".to_string()),
-            video_source: magic_hour::models::V1VideoToVideoCreateBodyAssetsVideoSourceEnum::File,
-            ..Default::default()
-        },
-        end_seconds: 5.0,
-        fps: Some(30.0),
-        fps_resolution: Some(
-            magic_hour::models::V1VideoToVideoCreateBodyFpsResolutionEnum::Half,
-        ),
-        height: magic_hour::Patch::new(704),
-        name: Some("My Video to Video video".to_string()),
-        start_seconds: 0.0,
-        style: magic_hour::models::V1VideoToVideoCreateBodyStyle {
-            art_style: magic_hour::models::V1VideoToVideoCreateBodyStyleArtStyleEnum::Enum3dRender,
-            model: Some(
-                magic_hour::models::V1VideoToVideoCreateBodyStyleModelEnum::Default,
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .video_to_video()
+        .create(magic_hour::resources::v1::video_to_video::CreateRequest {
+            assets: magic_hour::models::V1VideoToVideoCreateBodyAssets {
+                video_file_path: Some("api-assets/id/1234.mp4".to_string()),
+                video_source: magic_hour::models::V1VideoToVideoCreateBodyAssetsVideoSourceEnum::File,
+                ..Default::default()
+            },
+            end_seconds: 5.0,
+            fps: Some(30.0),
+            fps_resolution: Some(
+                magic_hour::models::V1VideoToVideoCreateBodyFpsResolutionEnum::Half,
             ),
-            prompt: magic_hour::Patch::new(
-                "A cinematic scene with warm lighting".to_string(),
-            ),
-            prompt_type: Some(
-                magic_hour::models::V1VideoToVideoCreateBodyStylePromptTypeEnum::Default,
-            ),
-            version: Some(
-                magic_hour::models::V1VideoToVideoCreateBodyStyleVersionEnum::Default,
-            ),
-        },
-        width: magic_hour::Patch::new(1024),
-    })
-    .await;
+            height: magic_hour::Patch::new(704),
+            name: Some("My Video to Video video".to_string()),
+            start_seconds: 0.0,
+            style: magic_hour::models::V1VideoToVideoCreateBodyStyle {
+                art_style: magic_hour::models::V1VideoToVideoCreateBodyStyleArtStyleEnum::Enum3dRender,
+                model: Some(
+                    magic_hour::models::V1VideoToVideoCreateBodyStyleModelEnum::Default,
+                ),
+                prompt: magic_hour::Patch::new(
+                    "A cinematic scene with warm lighting".to_string(),
+                ),
+                prompt_type: Some(
+                    magic_hour::models::V1VideoToVideoCreateBodyStylePromptTypeEnum::Default,
+                ),
+                version: Some(
+                    magic_hour::models::V1VideoToVideoCreateBodyStyleVersionEnum::Default,
+                ),
+            },
+            width: magic_hour::Patch::new(1024),
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

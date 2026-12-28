@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` path with your uploaded file path.
+
 ### AI UGC Ad Generator <a name="create"></a>
 
 Create a spoken presenter or ad video from a prepared image, approved script and end_seconds. Supply the image in assets.image_file_path. Synthesized dialogue is included; separate speech generation and lip sync are unnecessary for the same operation. Reuse an approved image directly; use Image Editor only for a requested visual change or a source problem that prevents the shot. For a supplied portrait and an existing recording whose performance must be preserved, use AI Talking Photo instead. Costs credits and returns a project ID; poll GET /v1/video-projects/{id} for status and downloads. Read the parameter definitions for model, script, duration, resolution and plan constraints. Review presenter/product likeness, spoken claims and the complete final word; exact voice matching is not promised.
@@ -23,25 +25,30 @@ Create a spoken presenter or ad video from a prepared image, approved script and
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .ai_ugc_ad()
-    .create(magic_hour::resources::v1::ai_ugc_ad::CreateRequest {
-        assets: magic_hour::models::V1AiUgcAdCreateBodyAssets {
-            image_file_path: "api-assets/id/image.jpg".to_string(),
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .ai_ugc_ad()
+        .create(magic_hour::resources::v1::ai_ugc_ad::CreateRequest {
+            assets: magic_hour::models::V1AiUgcAdCreateBodyAssets {
+                image_file_path: "api-assets/id/image.jpg".to_string(),
+                ..Default::default()
+            },
+            end_seconds: 4.0,
+            model: Some(magic_hour::models::V1AiUgcAdCreateBodyModelEnum::Ltx25),
+            resolution: Some(
+                magic_hour::models::V1AiUgcAdCreateBodyResolutionEnum::Enum480p,
+            ),
+            script: "Meet your new everyday essential.".to_string(),
             ..Default::default()
-        },
-        end_seconds: 4.0,
-        model: Some(magic_hour::models::V1AiUgcAdCreateBodyModelEnum::Ltx25),
-        resolution: Some(
-            magic_hour::models::V1AiUgcAdCreateBodyResolutionEnum::Enum480p,
-        ),
-        script: "Meet your new everyday essential.".to_string(),
-        ..Default::default()
-    })
-    .await;
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

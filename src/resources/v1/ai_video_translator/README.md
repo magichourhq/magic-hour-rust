@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` path with your uploaded file path.
+
 ### AI Video Translator <a name="create"></a>
 
 Dub a source video's speech into a supported target language while preserving the speaker's voice and synchronizing lip movements. Supply assets.video_file_path, target_language and end_seconds; start_seconds selects the segment's start. Translation, voice preservation and lip sync are included in one operation, so separate voice cloning and lip-sync jobs are unnecessary for the same dub. For an already prepared replacement recording, use the Lip Sync API instead. Costs credits and returns a project ID; poll GET /v1/video-projects/{id} for status and downloads. Read the parameter definitions for current language, duration, resolution and plan constraints. Review translated meaning, voice likeness and lip timing in the finished video.
@@ -23,24 +25,29 @@ Dub a source video's speech into a supported target language while preserving th
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .ai_video_translator()
-    .create(magic_hour::resources::v1::ai_video_translator::CreateRequest {
-        assets: magic_hour::models::V1AiVideoTranslatorCreateBodyAssets {
-            video_file_path: "api-assets/id/1234.mp4".to_string(),
-        },
-        end_seconds: 5.0,
-        name: Some("My Video Translator video".to_string()),
-        resolution: Some(
-            magic_hour::models::V1AiVideoTranslatorCreateBodyResolutionEnum::Enum480p,
-        ),
-        start_seconds: Some(0.0),
-        target_language: magic_hour::models::V1AiVideoTranslatorCreateBodyTargetLanguageEnum::Spanish,
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .ai_video_translator()
+        .create(magic_hour::resources::v1::ai_video_translator::CreateRequest {
+            assets: magic_hour::models::V1AiVideoTranslatorCreateBodyAssets {
+                video_file_path: "api-assets/id/1234.mp4".to_string(),
+            },
+            end_seconds: 5.0,
+            name: Some("My Video Translator video".to_string()),
+            resolution: Some(
+                magic_hour::models::V1AiVideoTranslatorCreateBodyResolutionEnum::Enum480p,
+            ),
+            start_seconds: Some(0.0),
+            target_language: magic_hour::models::V1AiVideoTranslatorCreateBodyTargetLanguageEnum::Spanish,
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

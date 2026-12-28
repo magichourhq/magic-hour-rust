@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` path with your uploaded file path.
+
 ### AI Video Editor <a name="create"></a>
 
 Edit an existing video with a text prompt.
@@ -34,28 +36,33 @@ See the [AI Video Editor](https://magichour.ai/products/ai-video-editor) for exa
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .ai_video_editor()
-    .create(magic_hour::resources::v1::ai_video_editor::CreateRequest {
-        assets: magic_hour::models::V1AiVideoEditorCreateBodyAssets {
-            video_file_path: "api-assets/id/1234.mp4".to_string(),
-        },
-        end_seconds: 5.0,
-        model: Some(magic_hour::models::V1AiVideoEditorCreateBodyModelEnum::Ltx25),
-        name: Some("My Video Editor video".to_string()),
-        resolution: Some(
-            magic_hour::models::V1AiVideoEditorCreateBodyResolutionEnum::Enum480p,
-        ),
-        start_seconds: Some(0.0),
-        style: magic_hour::models::V1AiVideoEditorCreateBodyStyle {
-            prompt: "Change the car color to blue".to_string(),
-        },
-        ..Default::default()
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .ai_video_editor()
+        .create(magic_hour::resources::v1::ai_video_editor::CreateRequest {
+            assets: magic_hour::models::V1AiVideoEditorCreateBodyAssets {
+                video_file_path: "api-assets/id/1234.mp4".to_string(),
+            },
+            end_seconds: 5.0,
+            model: Some(magic_hour::models::V1AiVideoEditorCreateBodyModelEnum::Ltx25),
+            name: Some("My Video Editor video".to_string()),
+            resolution: Some(
+                magic_hour::models::V1AiVideoEditorCreateBodyResolutionEnum::Enum480p,
+            ),
+            start_seconds: Some(0.0),
+            style: magic_hour::models::V1AiVideoEditorCreateBodyStyle {
+                prompt: "Change the car color to blue".to_string(),
+            },
+            ..Default::default()
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response
