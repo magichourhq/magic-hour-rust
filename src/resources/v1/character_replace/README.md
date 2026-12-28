@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` paths with your uploaded file paths.
+
 ### Character Replace <a name="create"></a>
 
 Recast a subject in existing footage or transfer its motion onto a reference character. Supply assets.video_file_path, assets.image_file_path and the selected start_seconds/end_seconds interval. style.mode replace substitutes the subject in the source scene; animate transfers the performance onto the reference image's character and composition. For face-only identity changes that retain the source body and clothing, use Face Swap Video instead. Costs credits and returns a project ID; poll GET /v1/video-projects/{id} for status and downloads. Read the parameter definitions for model-dependent duration, resolution, prompt direction and subject-selection controls. Review the intended subject, character likeness, action timing and scene continuity.
@@ -29,36 +31,41 @@ Recast a subject in existing footage or transfer its motion onto a reference cha
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .character_replace()
-    .create(magic_hour::resources::v1::character_replace::CreateRequest {
-        assets: magic_hour::models::V1CharacterReplaceCreateBodyAssets {
-            image_file_path: "api-assets/id/5678.png".to_string(),
-            video_file_path: "api-assets/id/1234.mp4".to_string(),
-        },
-        end_seconds: 5.0,
-        model: Some(
-            magic_hour::models::V1CharacterReplaceCreateBodyModelEnum::WanAnimate,
-        ),
-        name: Some("My Character Replace video".to_string()),
-        resolution: Some(
-            magic_hour::models::V1CharacterReplaceCreateBodyResolutionEnum::Enum480p,
-        ),
-        start_seconds: Some(0.0),
-        style: Some(magic_hour::models::V1CharacterReplaceCreateBodyStyle {
-            mode: Some(
-                magic_hour::models::V1CharacterReplaceCreateBodyStyleModeEnum::Replace,
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .character_replace()
+        .create(magic_hour::resources::v1::character_replace::CreateRequest {
+            assets: magic_hour::models::V1CharacterReplaceCreateBodyAssets {
+                image_file_path: "api-assets/id/5678.png".to_string(),
+                video_file_path: "api-assets/id/1234.mp4".to_string(),
+            },
+            end_seconds: 5.0,
+            model: Some(
+                magic_hour::models::V1CharacterReplaceCreateBodyModelEnum::WanAnimate,
             ),
-            selection_mode: Some(
-                magic_hour::models::V1CharacterReplaceCreateBodyStyleSelectionModeEnum::Auto,
+            name: Some("My Character Replace video".to_string()),
+            resolution: Some(
+                magic_hour::models::V1CharacterReplaceCreateBodyResolutionEnum::Enum480p,
             ),
-            ..Default::default()
-        }),
-    })
-    .await;
+            start_seconds: Some(0.0),
+            style: Some(magic_hour::models::V1CharacterReplaceCreateBodyStyle {
+                mode: Some(
+                    magic_hour::models::V1CharacterReplaceCreateBodyStyleModeEnum::Replace,
+                ),
+                selection_mode: Some(
+                    magic_hour::models::V1CharacterReplaceCreateBodyStyleSelectionModeEnum::Auto,
+                ),
+                ..Default::default()
+            }),
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

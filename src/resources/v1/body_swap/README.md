@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` paths with your uploaded file paths.
+
 ### Body Swap <a name="create"></a>
 
 Swap a person into a scene image using Nano Banana 2 Lite (640px/1k) or Nano Banana 2.1 (2k/4k). Credits depend on `resolution` (from 50 credits at 640px upward).
@@ -21,20 +23,25 @@ Swap a person into a scene image using Nano Banana 2 Lite (640px/1k) or Nano Ban
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .body_swap()
-    .create(magic_hour::resources::v1::body_swap::CreateRequest {
-        assets: magic_hour::models::V1BodySwapCreateBodyAssets {
-            person_file_path: "api-assets/id/1234.png".to_string(),
-            scene_file_path: "api-assets/id/5678.png".to_string(),
-        },
-        name: Some("My Body Swap image".to_string()),
-        resolution: magic_hour::models::V1BodySwapCreateBodyResolutionEnum::Enum640px,
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .body_swap()
+        .create(magic_hour::resources::v1::body_swap::CreateRequest {
+            assets: magic_hour::models::V1BodySwapCreateBodyAssets {
+                person_file_path: "api-assets/id/1234.png".to_string(),
+                scene_file_path: "api-assets/id/5678.png".to_string(),
+            },
+            name: Some("My Body Swap image".to_string()),
+            resolution: magic_hour::models::V1BodySwapCreateBodyResolutionEnum::Enum640px,
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

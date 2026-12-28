@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` path with your uploaded file path.
+
 ### Auto Subtitle Generator <a name="create"></a>
 
 Generate an MP4 with burned-in captions in the video’s spoken language. Use the returned project ID with [Get video details](https://docs.magichour.ai/api-reference/video-projects/get-video-details). When the status is `complete`, download the video from `downloads[].url`. The API offers no SRT or VTT export.
@@ -24,26 +26,31 @@ Generate an MP4 with burned-in captions in the video’s spoken language. Use th
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .auto_subtitle_generator()
-    .create(magic_hour::resources::v1::auto_subtitle_generator::CreateRequest {
-        assets: magic_hour::models::V1AutoSubtitleGeneratorCreateBodyAssets {
-            video_file_path: "api-assets/id/1234.mp4".to_string(),
-        },
-        end_seconds: 5.0,
-        name: Some("My Auto Subtitle video".to_string()),
-        start_seconds: 0.0,
-        style: magic_hour::models::V1AutoSubtitleGeneratorCreateBodyStyle {
-            template: Some(
-                magic_hour::models::V1AutoSubtitleGeneratorCreateBodyStyleTemplateEnum::Karaoke,
-            ),
-            ..Default::default()
-        },
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .auto_subtitle_generator()
+        .create(magic_hour::resources::v1::auto_subtitle_generator::CreateRequest {
+            assets: magic_hour::models::V1AutoSubtitleGeneratorCreateBodyAssets {
+                video_file_path: "api-assets/id/1234.mp4".to_string(),
+            },
+            end_seconds: 5.0,
+            name: Some("My Auto Subtitle video".to_string()),
+            start_seconds: 0.0,
+            style: magic_hour::models::V1AutoSubtitleGeneratorCreateBodyStyle {
+                template: Some(
+                    magic_hour::models::V1AutoSubtitleGeneratorCreateBodyStyleTemplateEnum::Karaoke,
+                ),
+                ..Default::default()
+            },
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

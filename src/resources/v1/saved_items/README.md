@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`.
+
 ### List saved items <a name="list"></a>
 
 Returns active saved items owned by the authenticated account, newest first. Each item includes every saved asset with a durable file_path for reuse in compatible generation APIs and a temporary signed URL for previewing or downloading. Filter by type to find characters, references, voices, moodboards, or brand kits. To fetch the next page, pass the response's next_cursor as cursor.
@@ -19,17 +21,22 @@ Returns active saved items owned by the authenticated account, newest first. Eac
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .saved_items()
-    .list(magic_hour::resources::v1::saved_items::ListRequest {
-        limit: Some(20),
-        type_: Some(magic_hour::models::V1SavedItemsListTypeEnum::Character),
-        ..Default::default()
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .saved_items()
+        .list(magic_hour::resources::v1::saved_items::ListRequest {
+            limit: Some(20),
+            type_: Some(magic_hour::models::V1SavedItemsListTypeEnum::Character),
+            ..Default::default()
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

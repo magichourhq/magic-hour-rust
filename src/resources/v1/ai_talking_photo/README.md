@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` paths with your uploaded file paths.
+
 ### AI Talking Photo <a name="create"></a>
 
 Animate a still portrait to speak an existing recording. Supply assets.image_file_path, assets.audio_file_path and the audio interval in start_seconds/end_seconds. Reuse the portrait's likeness and supplied audio performance; review both in the finished video. This API requires audio and does not synthesize speech from text. For existing video and replacement audio, use Lip Sync. For a prepared ad image and written script with synthesized dialogue, use AI UGC Ad Generator. Costs credits and returns a project ID; poll GET /v1/video-projects/{id} for status and downloads. Read the parameter definitions for generation-mode, duration, resolution and plan constraints.
@@ -28,25 +30,30 @@ Animate a still portrait to speak an existing recording. Supply assets.image_fil
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .ai_talking_photo()
-    .create(magic_hour::resources::v1::ai_talking_photo::CreateRequest {
-        assets: magic_hour::models::V1AiTalkingPhotoCreateBodyAssets {
-            audio_file_path: "api-assets/id/1234.mp3".to_string(),
-            image_file_path: "api-assets/id/1234.png".to_string(),
-        },
-        end_seconds: 5.0,
-        name: Some("My Talking Photo video".to_string()),
-        resolution: Some(
-            magic_hour::models::V1AiTalkingPhotoCreateBodyResolutionEnum::Enum480p,
-        ),
-        start_seconds: 0.0,
-        ..Default::default()
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .ai_talking_photo()
+        .create(magic_hour::resources::v1::ai_talking_photo::CreateRequest {
+            assets: magic_hour::models::V1AiTalkingPhotoCreateBodyAssets {
+                audio_file_path: "api-assets/id/1234.mp3".to_string(),
+                image_file_path: "api-assets/id/1234.png".to_string(),
+            },
+            end_seconds: 5.0,
+            name: Some("My Talking Photo video".to_string()),
+            resolution: Some(
+                magic_hour::models::V1AiTalkingPhotoCreateBodyResolutionEnum::Enum480p,
+            ),
+            start_seconds: 0.0,
+            ..Default::default()
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

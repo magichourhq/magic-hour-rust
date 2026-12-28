@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`.
+
 ### Estimate image credits <a name="list"></a>
 
 Get the credits an image create request charges. Pass `tool` and match the settings you plan to use for creation. For `body-swap`, `resolution` is required. For `ai-image-upscaler`, `scale_factor` is required. Does not create a project or spend credits. It prices the fields passed here. It does not check your plan, your balance or the rest of the create request.
@@ -22,17 +24,22 @@ Get the credits an image create request charges. Pass `tool` and match the setti
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .estimate()
-    .image()
-    .list(magic_hour::resources::v1::estimate::image::ListRequest {
-        tool: magic_hour::models::V1EstimateImageListToolEnum::AiImageEditor,
-        ..Default::default()
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .estimate()
+        .image()
+        .list(magic_hour::resources::v1::estimate::image::ListRequest {
+            tool: magic_hour::models::V1EstimateImageListToolEnum::AiImageEditor,
+            ..Default::default()
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

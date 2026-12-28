@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace `cuid-example` with your project ID. Run the delete example only if you intend to delete that project.
+
 ### Delete image <a name="delete"></a>
 
 Permanently delete the rendered image(s). This action is not reversible, please be sure before deleting.
@@ -17,15 +19,20 @@ Permanently delete the rendered image(s). This action is not reversible, please 
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .image_projects()
-    .delete(magic_hour::resources::v1::image_projects::DeleteRequest {
-        id: "cuid-example".to_string(),
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .image_projects()
+        .delete(magic_hour::resources::v1::image_projects::DeleteRequest {
+            id: "cuid-example".to_string(),
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 ### Get image details <a name="get"></a>
@@ -52,15 +59,20 @@ Check the progress of a image project. The `downloads` field is populated after 
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .image_projects()
-    .get(magic_hour::resources::v1::image_projects::GetRequest {
-        id: "cuid-example".to_string(),
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .image_projects()
+        .get(magic_hour::resources::v1::image_projects::GetRequest {
+            id: "cuid-example".to_string(),
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

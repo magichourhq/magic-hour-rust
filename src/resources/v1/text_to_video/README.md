@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`.
+
 ### Text-to-Video <a name="create"></a>
 
 Generate a video from a text prompt. A prompt-only request needs `style.prompt` and `end_seconds`. Some models also support media `references`.
@@ -33,29 +35,34 @@ See [Text-to-Video](https://magichour.ai/products/text-to-video) for examples.
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .text_to_video()
-    .create(magic_hour::resources::v1::text_to_video::CreateRequest {
-        aspect_ratio: Some(
-            magic_hour::models::V1TextToVideoCreateBodyAspectRatioEnum::Enum169,
-        ),
-        audio: Some(true),
-        end_seconds: 5.0,
-        model: Some(magic_hour::models::V1TextToVideoCreateBodyModelEnum::Ltx25),
-        name: Some("My Text to Video video".to_string()),
-        resolution: Some(
-            magic_hour::models::V1TextToVideoCreateBodyResolutionEnum::Enum480p,
-        ),
-        style: magic_hour::models::V1TextToVideoCreateBodyStyle {
-            prompt: "a dog running".to_string(),
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .text_to_video()
+        .create(magic_hour::resources::v1::text_to_video::CreateRequest {
+            aspect_ratio: Some(
+                magic_hour::models::V1TextToVideoCreateBodyAspectRatioEnum::Enum169,
+            ),
+            audio: Some(true),
+            end_seconds: 5.0,
+            model: Some(magic_hour::models::V1TextToVideoCreateBodyModelEnum::Ltx25),
+            name: Some("My Text to Video video".to_string()),
+            resolution: Some(
+                magic_hour::models::V1TextToVideoCreateBodyResolutionEnum::Enum480p,
+            ),
+            style: magic_hour::models::V1TextToVideoCreateBodyStyle {
+                prompt: "a dog running".to_string(),
+                ..Default::default()
+            },
             ..Default::default()
-        },
-        ..Default::default()
-    })
-    .await;
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

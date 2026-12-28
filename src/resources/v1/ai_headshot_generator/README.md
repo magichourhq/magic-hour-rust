@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` path with your uploaded file path.
+
 ### AI Headshot Generator <a name="create"></a>
 
 Create a 4:5 AI headshot. Each headshot costs 50 credits.
@@ -21,19 +23,24 @@ Create a 4:5 AI headshot. Each headshot costs 50 credits.
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .ai_headshot_generator()
-    .create(magic_hour::resources::v1::ai_headshot_generator::CreateRequest {
-        assets: magic_hour::models::V1AiHeadshotGeneratorCreateBodyAssets {
-            image_file_path: "api-assets/id/1234.png".to_string(),
-        },
-        name: Some("My AI Headshot image".to_string()),
-        ..Default::default()
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .ai_headshot_generator()
+        .create(magic_hour::resources::v1::ai_headshot_generator::CreateRequest {
+            assets: magic_hour::models::V1AiHeadshotGeneratorCreateBodyAssets {
+                image_file_path: "api-assets/id/1234.png".to_string(),
+            },
+            name: Some("My AI Headshot image".to_string()),
+            ..Default::default()
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

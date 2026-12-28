@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` paths with your uploaded file paths.
+
 ### Lip Sync <a name="create"></a>
 
 Match the lip movements in existing speaker footage to supplied replacement audio while retaining the source scene and performance. Supply assets.audio_file_path, assets.video_source, the matching video_file_path or youtube_url, and start_seconds/end_seconds. For a still portrait and recording, use AI Talking Photo. To translate the source speech while preserving the speaker's voice and synchronizing lips in one job, use AI Video Translator instead. Costs credits and returns a project ID; poll GET /v1/video-projects/{id} for status and downloads. Read the parameter definitions for generation-mode, source-video and plan constraints, then review mouth timing and complete speech in the result.
@@ -30,28 +32,33 @@ Match the lip movements in existing speaker footage to supplied replacement audi
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .lip_sync()
-    .create(magic_hour::resources::v1::lip_sync::CreateRequest {
-        assets: magic_hour::models::V1LipSyncCreateBodyAssets {
-            audio_file_path: "api-assets/id/1234.mp3".to_string(),
-            video_file_path: Some("api-assets/id/1234.mp4".to_string()),
-            video_source: magic_hour::models::V1LipSyncCreateBodyAssetsVideoSourceEnum::File,
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .lip_sync()
+        .create(magic_hour::resources::v1::lip_sync::CreateRequest {
+            assets: magic_hour::models::V1LipSyncCreateBodyAssets {
+                audio_file_path: "api-assets/id/1234.mp3".to_string(),
+                video_file_path: Some("api-assets/id/1234.mp4".to_string()),
+                video_source: magic_hour::models::V1LipSyncCreateBodyAssetsVideoSourceEnum::File,
+                ..Default::default()
+            },
+            end_seconds: 5.0,
+            max_fps_limit: Some(12.0),
+            name: Some("My Lip Sync video".to_string()),
+            resolution: Some(
+                magic_hour::models::V1LipSyncCreateBodyResolutionEnum::Enum480p,
+            ),
+            start_seconds: 0.0,
             ..Default::default()
-        },
-        end_seconds: 5.0,
-        max_fps_limit: Some(12.0),
-        name: Some("My Lip Sync video".to_string()),
-        resolution: Some(
-            magic_hour::models::V1LipSyncCreateBodyResolutionEnum::Enum480p,
-        ),
-        start_seconds: 0.0,
-        ..Default::default()
-    })
-    .await;
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

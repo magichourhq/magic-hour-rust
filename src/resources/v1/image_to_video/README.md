@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` paths with your uploaded file paths.
+
 ### Image-to-Video <a name="create"></a>
 
 Animate a starting image. Set `assets.image_file_path` to a direct image file URL or the `file_path` from [Generate Upload URLs](https://docs.magichour.ai/api-reference/files/generate-asset-upload-urls). Set `end_seconds` for the clip length and use `style.prompt` to guide the motion. For models that support an end frame, set `assets.end_image_file_path` to the final image.
@@ -36,26 +38,31 @@ See [Image-to-Video](https://magichour.ai/products/image-to-video) for examples.
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .image_to_video()
-    .create(magic_hour::resources::v1::image_to_video::CreateRequest {
-        assets: magic_hour::models::V1ImageToVideoCreateBodyAssets {
-            end_image_file_path: Some("api-assets/id/1234.png".to_string()),
-            image_file_path: "api-assets/id/1234.png".to_string(),
-        },
-        audio: Some(true),
-        end_seconds: 5.0,
-        model: Some(magic_hour::models::V1ImageToVideoCreateBodyModelEnum::Ltx25),
-        name: Some("My Image to Video video".to_string()),
-        resolution: Some(
-            magic_hour::models::V1ImageToVideoCreateBodyResolutionEnum::Enum480p,
-        ),
-        ..Default::default()
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .image_to_video()
+        .create(magic_hour::resources::v1::image_to_video::CreateRequest {
+            assets: magic_hour::models::V1ImageToVideoCreateBodyAssets {
+                end_image_file_path: Some("api-assets/id/1234.png".to_string()),
+                image_file_path: "api-assets/id/1234.png".to_string(),
+            },
+            audio: Some(true),
+            end_seconds: 5.0,
+            model: Some(magic_hour::models::V1ImageToVideoCreateBodyModelEnum::Ltx25),
+            name: Some("My Image to Video video".to_string()),
+            resolution: Some(
+                magic_hour::models::V1ImageToVideoCreateBodyResolutionEnum::Enum480p,
+            ),
+            ..Default::default()
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

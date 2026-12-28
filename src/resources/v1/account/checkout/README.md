@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`.
+
 ### Create checkout <a name="create"></a>
 
 Create a Stripe Checkout link for the account that owns the API key. Nothing is charged until the checkout is completed in a browser.
@@ -19,18 +21,23 @@ Create a Stripe Checkout link for the account that owns the API key. Nothing is 
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .account()
-    .checkout()
-    .create(magic_hour::resources::v1::account::checkout::CreateRequest {
-        credit_shortfall: Some(150.0),
-        pack_count: Some(3),
-        type_: magic_hour::models::V1AccountCheckoutCreateBodyTypeEnum::CreditPack,
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .account()
+        .checkout()
+        .create(magic_hour::resources::v1::account::checkout::CreateRequest {
+            credit_shortfall: Some(150.0),
+            pack_count: Some(3),
+            type_: magic_hour::models::V1AccountCheckoutCreateBodyTypeEnum::CreditPack,
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

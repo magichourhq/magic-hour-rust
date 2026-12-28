@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`.
+
 ### AI Voice Generator <a name="create"></a>
 
 Generate speech from text. Each character costs 0.1 credits. The cost is rounded up to the nearest whole number.
@@ -22,23 +24,28 @@ Generate speech from text. Each character costs 0.1 credits. The cost is rounded
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .ai_voice_generator()
-    .create(magic_hour::resources::v1::ai_voice_generator::CreateRequest {
-        name: Some("My Voice Generator audio".to_string()),
-        style: magic_hour::models::V1AiVoiceGeneratorCreateBodyStyle {
-            language: Some(
-                magic_hour::models::V1AiVoiceGeneratorCreateBodyStyleLanguageEnum::Spanish,
-            ),
-            prompt: "Hello, how are you?".to_string(),
-            speed: Some(1.15),
-            voice_name: magic_hour::models::V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnum::ElonMusk,
-        },
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .ai_voice_generator()
+        .create(magic_hour::resources::v1::ai_voice_generator::CreateRequest {
+            name: Some("My Voice Generator audio".to_string()),
+            style: magic_hour::models::V1AiVoiceGeneratorCreateBodyStyle {
+                language: Some(
+                    magic_hour::models::V1AiVoiceGeneratorCreateBodyStyleLanguageEnum::Spanish,
+                ),
+                prompt: "Hello, how are you?".to_string(),
+                speed: Some(1.15),
+                voice_name: magic_hour::models::V1AiVoiceGeneratorCreateBodyStyleVoiceNameEnum::ElonMusk,
+            },
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

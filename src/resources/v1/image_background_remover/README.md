@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` paths with your uploaded file paths.
+
 ### Image Background Remover <a name="create"></a>
 
 Remove background from image. Each image costs 5 credits.
@@ -20,19 +22,24 @@ Remove background from image. Each image costs 5 credits.
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .image_background_remover()
-    .create(magic_hour::resources::v1::image_background_remover::CreateRequest {
-        assets: magic_hour::models::V1ImageBackgroundRemoverCreateBodyAssets {
-            background_image_file_path: Some("api-assets/id/1234.png".to_string()),
-            image_file_path: "api-assets/id/1234.png".to_string(),
-        },
-        name: Some("My Background Remover image".to_string()),
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .image_background_remover()
+        .create(magic_hour::resources::v1::image_background_remover::CreateRequest {
+            assets: magic_hour::models::V1ImageBackgroundRemoverCreateBodyAssets {
+                background_image_file_path: Some("api-assets/id/1234.png".to_string()),
+                image_file_path: "api-assets/id/1234.png".to_string(),
+            },
+            name: Some("My Background Remover image".to_string()),
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

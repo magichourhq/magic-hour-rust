@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` path with your uploaded file path.
+
 ### AI Voice Cloner <a name="create"></a>
 
 Clone a voice from an audio sample and generate speech.
@@ -26,25 +28,30 @@ Clone a voice from an audio sample and generate speech.
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .ai_voice_cloner()
-    .create(magic_hour::resources::v1::ai_voice_cloner::CreateRequest {
-        assets: magic_hour::models::V1AiVoiceClonerCreateBodyAssets {
-            audio_file_path: "api-assets/id/1234.mp3".to_string(),
-        },
-        name: Some("My Voice Cloner audio".to_string()),
-        style: magic_hour::models::V1AiVoiceClonerCreateBodyStyle {
-            language: Some(
-                magic_hour::models::V1AiVoiceClonerCreateBodyStyleLanguageEnum::Spanish,
-            ),
-            prompt: "Hello, this is my cloned voice.".to_string(),
-            speed: Some(1.15),
-        },
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .ai_voice_cloner()
+        .create(magic_hour::resources::v1::ai_voice_cloner::CreateRequest {
+            assets: magic_hour::models::V1AiVoiceClonerCreateBodyAssets {
+                audio_file_path: "api-assets/id/1234.mp3".to_string(),
+            },
+            name: Some("My Voice Cloner audio".to_string()),
+            style: magic_hour::models::V1AiVoiceClonerCreateBodyStyle {
+                language: Some(
+                    magic_hour::models::V1AiVoiceClonerCreateBodyStyleLanguageEnum::Spanish,
+                ),
+                prompt: "Hello, this is my cloned voice.".to_string(),
+                speed: Some(1.15),
+            },
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

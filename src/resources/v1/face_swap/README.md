@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` paths with your uploaded file paths.
+
 ### Face Swap Video <a name="create"></a>
 
 Replace facial identity in an existing video while retaining the source body, clothing, scene and performance. Supply assets.video_source, the matching video_file_path or youtube_url, and start_seconds/end_seconds. Use a replacement image for all-faces mode, or detected-face mappings for individual-faces mode. For whole-character recasting or motion transfer to a reference character, use Character Replace instead. Costs credits and returns a project ID; poll GET /v1/video-projects/{id} for status and downloads. Read the parameter definitions for face selection, version and plan constraints. Review identity, occlusions, temporal stability and whether other people remain unchanged.
@@ -31,35 +33,40 @@ Replace facial identity in an existing video while retaining the source body, cl
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .face_swap()
-    .create(magic_hour::resources::v1::face_swap::CreateRequest {
-        assets: magic_hour::models::V1FaceSwapCreateBodyAssets {
-            face_swap_mode: Some(
-                magic_hour::models::V1FaceSwapCreateBodyAssetsFaceSwapModeEnum::AllFaces,
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .face_swap()
+        .create(magic_hour::resources::v1::face_swap::CreateRequest {
+            assets: magic_hour::models::V1FaceSwapCreateBodyAssets {
+                face_swap_mode: Some(
+                    magic_hour::models::V1FaceSwapCreateBodyAssetsFaceSwapModeEnum::AllFaces,
+                ),
+                image_file_path: Some("api-assets/id/1234.png".to_string()),
+                video_file_path: Some("api-assets/id/1234.mp4".to_string()),
+                video_source: magic_hour::models::V1FaceSwapCreateBodyAssetsVideoSourceEnum::File,
+                ..Default::default()
+            },
+            end_seconds: 5.0,
+            name: Some("My Face Swap video".to_string()),
+            resolution: Some(
+                magic_hour::models::V1FaceSwapCreateBodyResolutionEnum::Enum480p,
             ),
-            image_file_path: Some("api-assets/id/1234.png".to_string()),
-            video_file_path: Some("api-assets/id/1234.mp4".to_string()),
-            video_source: magic_hour::models::V1FaceSwapCreateBodyAssetsVideoSourceEnum::File,
+            start_seconds: 0.0,
+            style: Some(magic_hour::models::V1FaceSwapCreateBodyStyle {
+                version: Some(
+                    magic_hour::models::V1FaceSwapCreateBodyStyleVersionEnum::Default,
+                ),
+            }),
             ..Default::default()
-        },
-        end_seconds: 5.0,
-        name: Some("My Face Swap video".to_string()),
-        resolution: Some(
-            magic_hour::models::V1FaceSwapCreateBodyResolutionEnum::Enum480p,
-        ),
-        start_seconds: 0.0,
-        style: Some(magic_hour::models::V1FaceSwapCreateBodyStyle {
-            version: Some(
-                magic_hour::models::V1FaceSwapCreateBodyStyleVersionEnum::Default,
-            ),
-        }),
-        ..Default::default()
-    })
-    .await;
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

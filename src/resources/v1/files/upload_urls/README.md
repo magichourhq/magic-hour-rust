@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`.
+
 ### Generate asset upload urls <a name="create"></a>
 
 Generates a list of pre-signed upload URLs for the assets required. This API is only necessary if you want to upload to Magic Hour's storage. Refer to the [Input Files Guide](https://docs.magichour.ai/integration/inputs-and-outputs) for more details.
@@ -37,23 +39,28 @@ curl -X PUT --data-binary '@/path/to/file/video.mp4' \
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .files()
-    .upload_urls()
-    .create(magic_hour::resources::v1::files::upload_urls::CreateRequest {
-        items: vec![
-            magic_hour::models::V1FilesUploadUrlsCreateBodyItemsItem { extension :
-            "mp4".to_string(), type_ :
-            magic_hour::models::V1FilesUploadUrlsCreateBodyItemsItemTypeEnum::Video
-            }, magic_hour::models::V1FilesUploadUrlsCreateBodyItemsItem { extension :
-            "mp3".to_string(), type_ :
-            magic_hour::models::V1FilesUploadUrlsCreateBodyItemsItemTypeEnum::Audio }
-        ],
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .files()
+        .upload_urls()
+        .create(magic_hour::resources::v1::files::upload_urls::CreateRequest {
+            items: vec![
+                magic_hour::models::V1FilesUploadUrlsCreateBodyItemsItem { extension :
+                "mp4".to_string(), type_ :
+                magic_hour::models::V1FilesUploadUrlsCreateBodyItemsItemTypeEnum::Video
+                }, magic_hour::models::V1FilesUploadUrlsCreateBodyItemsItem { extension :
+                "mp3".to_string(), type_ :
+                magic_hour::models::V1FilesUploadUrlsCreateBodyItemsItemTypeEnum::Audio }
+            ],
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

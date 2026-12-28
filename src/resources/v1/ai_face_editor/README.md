@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` path with your uploaded file path.
+
 ### AI Face Editor <a name="create"></a>
 
 Edit facial features of an image using AI. Each edit costs 1 frame. The height/width of the output image depends on your subscription. Please refer to our [pricing](https://magichour.ai/pricing) page for more details
@@ -35,35 +37,40 @@ Edit facial features of an image using AI. Each edit costs 1 frame. The height/w
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .ai_face_editor()
-    .create(magic_hour::resources::v1::ai_face_editor::CreateRequest {
-        assets: magic_hour::models::V1AiFaceEditorCreateBodyAssets {
-            image_file_path: "api-assets/id/1234.png".to_string(),
-        },
-        name: Some("My Face Editor image".to_string()),
-        style: magic_hour::models::V1AiFaceEditorCreateBodyStyle {
-            enhance_face: Some(false),
-            eye_gaze_horizontal: Some(0.0),
-            eye_gaze_vertical: Some(0.0),
-            eye_open_ratio: Some(0.0),
-            eyebrow_direction: Some(0.0),
-            head_pitch: Some(0.0),
-            head_roll: Some(0.0),
-            head_yaw: Some(0.0),
-            lip_open_ratio: Some(0.0),
-            mouth_grim: Some(0.0),
-            mouth_position_horizontal: Some(0.0),
-            mouth_position_vertical: Some(0.0),
-            mouth_pout: Some(0.0),
-            mouth_purse: Some(0.0),
-            mouth_smile: Some(0.0),
-        },
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .ai_face_editor()
+        .create(magic_hour::resources::v1::ai_face_editor::CreateRequest {
+            assets: magic_hour::models::V1AiFaceEditorCreateBodyAssets {
+                image_file_path: "api-assets/id/1234.png".to_string(),
+            },
+            name: Some("My Face Editor image".to_string()),
+            style: magic_hour::models::V1AiFaceEditorCreateBodyStyle {
+                enhance_face: Some(false),
+                eye_gaze_horizontal: Some(0.0),
+                eye_gaze_vertical: Some(0.0),
+                eye_open_ratio: Some(0.0),
+                eyebrow_direction: Some(0.0),
+                head_pitch: Some(0.0),
+                head_roll: Some(0.0),
+                head_yaw: Some(0.0),
+                lip_open_ratio: Some(0.0),
+                mouth_grim: Some(0.0),
+                mouth_position_horizontal: Some(0.0),
+                mouth_position_vertical: Some(0.0),
+                mouth_pout: Some(0.0),
+                mouth_purse: Some(0.0),
+                mouth_smile: Some(0.0),
+            },
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

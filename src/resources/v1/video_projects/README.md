@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace `cuid-example` with your project ID. Run the delete example only if you intend to delete that project.
+
 ### Delete video <a name="delete"></a>
 
 Delete the video project. This can’t be undone. A 204 confirms project deletion only. For completed projects, Magic Hour also attempts to remove output files.
@@ -17,15 +19,20 @@ Delete the video project. This can’t be undone. A 204 confirms project deletio
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .video_projects()
-    .delete(magic_hour::resources::v1::video_projects::DeleteRequest {
-        id: "cuid-example".to_string(),
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .video_projects()
+        .delete(magic_hour::resources::v1::video_projects::DeleteRequest {
+            id: "cuid-example".to_string(),
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 ### List video projects <a name="list"></a>
@@ -45,17 +52,22 @@ Returns the authenticated account's video projects, newest first. Deleted videos
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .video_projects()
-    .list(magic_hour::resources::v1::video_projects::ListRequest {
-        limit: Some(20),
-        status: Some(magic_hour::models::V1VideoProjectsListStatusEnum::Complete),
-        ..Default::default()
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .video_projects()
+        .list(magic_hour::resources::v1::video_projects::ListRequest {
+            limit: Some(20),
+            status: Some(magic_hour::models::V1VideoProjectsListStatusEnum::Complete),
+            ..Default::default()
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response
@@ -94,15 +106,20 @@ Check the progress of a video project. The `downloads` field is populated after 
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .video_projects()
-    .get(magic_hour::resources::v1::video_projects::GetRequest {
-        id: "cuid-example".to_string(),
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .video_projects()
+        .get(magic_hour::resources::v1::video_projects::GetRequest {
+            id: "cuid-example".to_string(),
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response
