@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`.
+
 ### List voices <a name="list"></a>
 
 List the voices available for text-to-speech. Use a voice's `id` as `style.voice_name` in the AI Voice Generator API. To fetch the next page, pass the response's next_cursor as cursor.
@@ -18,16 +20,21 @@ List the voices available for text-to-speech. Use a voice's `id` as `style.voice
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .voices()
-    .list(magic_hour::resources::v1::voices::ListRequest {
-        limit: Some(20),
-        ..Default::default()
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .voices()
+        .list(magic_hour::resources::v1::voices::ListRequest {
+            limit: Some(20),
+            ..Default::default()
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

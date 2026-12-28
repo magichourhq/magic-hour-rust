@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`.
+
 ### Get account details <a name="list"></a>
 
 Get the current credit balance and subscription details of the account that owns the API key.
@@ -11,9 +13,14 @@ Get the current credit balance and subscription details of the account that owns
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client.v1().account().list().await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client.v1().account().list().await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

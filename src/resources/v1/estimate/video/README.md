@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`.
+
 ### Estimate video credits <a name="list"></a>
 
 Get the credits a video create request charges when it is submitted. Pass `tool` and `end_seconds`. For `ai-ugc-ad`, the estimate requires a specific `model` and `resolution` even when the create request can use defaults. For `audio-to-video` and `ai-video-upscaler`, `resolution` is required. Match the settings you plan to use for creation. Tools billed per frame charge an estimate at submission, assuming 30 fps for an uploaded video, and settle to the frames that render. Does not create a project or spend credits. It prices the fields passed here. It does not check whether your plan allows the request, your balance or the rest of the create request.
@@ -24,18 +26,23 @@ Get the credits a video create request charges when it is submitted. Pass `tool`
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .estimate()
-    .video()
-    .list(magic_hour::resources::v1::estimate::video::ListRequest {
-        end_seconds: 5.0,
-        tool: magic_hour::models::V1EstimateVideoListToolEnum::ImageToVideo,
-        ..Default::default()
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .estimate()
+        .video()
+        .list(magic_hour::resources::v1::estimate::video::ListRequest {
+            end_seconds: 5.0,
+            tool: magic_hour::models::V1EstimateVideoListToolEnum::ImageToVideo,
+            ..Default::default()
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response

@@ -2,6 +2,8 @@
 
 ## Module Functions
 
+[Install the SDK and Tokio](/README.md#install), set `API_TOKEN` and save one request example as `src/main.rs`. Replace the `api-assets/` path with your uploaded file path. Replace `uuid-example` with the ID returned by face detection.
+
 ### Get face detection details <a name="get"></a>
 
 Get the details of a face detection task.
@@ -21,15 +23,20 @@ When `status` is `error`, the `error` field explains why (for example `nsfw` whe
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .face_detection()
-    .get(magic_hour::resources::v1::face_detection::GetRequest {
-        id: "uuid-example".to_string(),
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .face_detection()
+        .get(magic_hour::resources::v1::face_detection::GetRequest {
+            id: "uuid-example".to_string(),
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response
@@ -65,18 +72,23 @@ Note: Face detection is free to use for the near future. Pricing may change in t
 #### Example Snippet
 
 ```rust
-let mut client = magic_hour::Client::default()
-    .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
-let res = client
-    .v1()
-    .face_detection()
-    .create(magic_hour::resources::v1::face_detection::CreateRequest {
-        assets: magic_hour::models::V1FaceDetectionCreateBodyAssets {
-            target_file_path: "api-assets/id/1234.png".to_string(),
-        },
-        confidence_score: Some(0.5),
-    })
-    .await;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut client = magic_hour::Client::default()
+        .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
+    let res = client
+        .v1()
+        .face_detection()
+        .create(magic_hour::resources::v1::face_detection::CreateRequest {
+            assets: magic_hour::models::V1FaceDetectionCreateBodyAssets {
+                target_file_path: "api-assets/id/1234.png".to_string(),
+            },
+            confidence_score: Some(0.5),
+        })
+        .await;
+    println!("{:?}", res?);
+    Ok(())
+}
 ```
 
 #### Response
