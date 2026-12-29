@@ -10,6 +10,15 @@ If you have any questions, please reach out to us via [discord](https://discord.
 
 ## Install
 
+For a new app, create a Cargo project from an empty directory.
+
+```sh
+cargo new magic-hour-quickstart
+cd magic-hour-quickstart
+```
+
+Add the SDK and Tokio from inside your project directory.
+
 ```
 cargo add magic_hour
 cargo add tokio --features full
