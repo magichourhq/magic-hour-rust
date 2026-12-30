@@ -1,4 +1,4 @@
-/// Output video resolution. Defaults to `720p` on paid tiers and `480p` on free tiers.
+/// Defaults to `720p` with a paid plan, a qualifying credit pack purchase or a successful Auto Reload. Otherwise, the default is `480p`.
 #[derive(serde::Serialize, serde::Deserialize, Debug, Default, Clone)]
 pub enum V1AudioToVideoCreateBodyResolutionEnum {
     #[default]

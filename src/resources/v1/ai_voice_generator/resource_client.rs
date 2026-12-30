@@ -12,6 +12,10 @@ impl<'a> AiVoiceGeneratorClient<'a> {
     ///
     /// Generate speech from text. Each character costs 0.1 credits. The cost is rounded up to the nearest whole number.
     ///
+    /// `style.prompt` (1 to 10000 characters) and `style.voice_name` (`voices[].id` from `GET /v1/voices`) are required.
+    ///
+    /// POST returns `id` and `credits_charged`. Call `GET /v1/audio-projects/{id}` with your bearer token. When `status` is `complete`, use `downloads[].url` before `downloads[].expires_at`.
+    ///
     /// POST /v1/ai-voice-generator
     pub async fn create(
         &mut self,
