@@ -8,7 +8,7 @@ pub struct V1AudioToVideoCreateBody {
     /// Give your video a custom name for easy identification.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    /// Output video resolution. Defaults to `720p` on paid tiers and `480p` on free tiers.
+    /// Defaults to `720p` with a paid plan, a qualifying credit pack purchase or a successful Auto Reload. Otherwise, the default is `480p`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resolution: Option<crate::models::V1AudioToVideoCreateBodyResolutionEnum>,
     /// Start time of your clip (seconds). Must be ≥ 0.
