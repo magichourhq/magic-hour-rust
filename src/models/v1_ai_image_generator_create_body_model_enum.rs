@@ -22,10 +22,22 @@
 ///   - Supported resolutions: 640px, 1k, 2k, 4k
 ///   - Available for tiers: creator, pro, business
 ///   - Image count allowed: 1, 2, 3, 4
+/// - `gpt-image-2.6-sunburst` - from 100 credits/image
+///   - Supported resolutions: 1k
+///   - Available for tiers: creator, pro, business
+///   - Image count allowed: 1, 2, 3, 4
 /// - `krea-2` - from 10 credits/image
 ///   - Supported resolutions: 640px, 1k
 ///   - Available for tiers: free, creator, pro, business
 ///   - Image count allowed: 1
+/// - `mai-image-2.7` - from 75 credits/image
+///   - Supported resolutions: 1k
+///   - Available for tiers: creator, pro, business
+///   - Image count allowed: 1, 2, 3, 4
+/// - `mai-image-2.7-flash` - from 25 credits/image
+///   - Supported resolutions: 1k
+///   - Available for tiers: creator, pro, business
+///   - Image count allowed: 1, 2, 3, 4
 /// - `nano-banana` - from 50 credits/image
 ///   - Supported resolutions: 640px, 1k
 ///   - Available for tiers: creator, pro, business
@@ -93,8 +105,14 @@ pub enum V1AiImageGeneratorCreateBodyModelEnum {
     GptImage2,
     #[serde(rename = "gpt-image-2.5-flare")]
     GptImage25Flare,
+    #[serde(rename = "gpt-image-2.6-sunburst")]
+    GptImage26Sunburst,
     #[serde(rename = "krea-2")]
     Krea2,
+    #[serde(rename = "mai-image-2.7")]
+    MaiImage27,
+    #[serde(rename = "mai-image-2.7-flash")]
+    MaiImage27Flash,
     #[serde(rename = "nano-banana")]
     NanoBanana,
     #[serde(rename = "nano-banana-2")]
@@ -133,7 +151,14 @@ impl std::fmt::Display for V1AiImageGeneratorCreateBodyModelEnum {
             V1AiImageGeneratorCreateBodyModelEnum::GptImage25Flare => {
                 "gpt-image-2.5-flare"
             }
+            V1AiImageGeneratorCreateBodyModelEnum::GptImage26Sunburst => {
+                "gpt-image-2.6-sunburst"
+            }
             V1AiImageGeneratorCreateBodyModelEnum::Krea2 => "krea-2",
+            V1AiImageGeneratorCreateBodyModelEnum::MaiImage27 => "mai-image-2.7",
+            V1AiImageGeneratorCreateBodyModelEnum::MaiImage27Flash => {
+                "mai-image-2.7-flash"
+            }
             V1AiImageGeneratorCreateBodyModelEnum::NanoBanana => "nano-banana",
             V1AiImageGeneratorCreateBodyModelEnum::NanoBanana2 => "nano-banana-2",
             V1AiImageGeneratorCreateBodyModelEnum::NanoBanana2Lite => {
