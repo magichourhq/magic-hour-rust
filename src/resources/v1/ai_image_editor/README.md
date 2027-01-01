@@ -29,7 +29,7 @@ Sign in to [run a sample in the API Playground](https://magichour.ai/developer?t
 #### Example Snippet
 
 ```rust
-let client = magic_hour::Client::default()
+let mut client = magic_hour::Client::default()
     .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
 let res = client
     .v1()

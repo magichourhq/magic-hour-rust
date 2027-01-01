@@ -66,7 +66,7 @@ V3 supports up to 1,200 output frames for square videos and 800 otherwise.
 #### Example Snippet
 
 ```rust
-let client = magic_hour::Client::default()
+let mut client = magic_hour::Client::default()
     .with_bearer_auth(&std::env::var("API_TOKEN").unwrap());
 let res = client
     .v1()
