@@ -1,7 +1,7 @@
 /// CreateRequest
 #[derive(serde::Serialize, serde::Deserialize, Debug, Default, Clone)]
 pub struct CreateRequest {
-    /// The aspect ratio of the output image(s). If not specified, defaults to `auto`. Ignored for `krea-2` and `flux-2-klein` when an input image is provided; the output keeps the source image's aspect ratio.
+    /// The aspect ratio of the output image(s). If not specified, defaults to `auto`. Ignored for `flux-2-klein`, `krea-2`, `mai-image-2.7`, and `mai-image-2.7-flash` when an input image is provided; the output keeps the source image's aspect ratio.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub aspect_ratio: Option<crate::models::V1AiImageEditorCreateBodyAspectRatioEnum>,
     /// Provide the assets for image edit
@@ -29,10 +29,22 @@ pub struct CreateRequest {
     ///   - Supported resolutions: 640px, 1k, 2k, 4k
     ///   - Available for tiers: creator, pro, business
     ///   - Max additional input images: 9
+    /// - `gpt-image-2.6-sunburst` - from 100 credits/image
+    ///   - Supported resolutions: 1k
+    ///   - Available for tiers: creator, pro, business
+    ///   - Max additional input images: 4
     /// - `krea-2` - from 10 credits/image
     ///   - Supported resolutions: 640px, 1k
     ///   - Available for tiers: free, creator, pro, business
     ///   - Max additional input images: 1
+    /// - `mai-image-2.7` - from 75 credits/image
+    ///   - Supported resolutions: 1k
+    ///   - Available for tiers: creator, pro, business
+    ///   - Max additional input images: 4
+    /// - `mai-image-2.7-flash` - from 25 credits/image
+    ///   - Supported resolutions: 1k
+    ///   - Available for tiers: creator, pro, business
+    ///   - Max additional input images: 4
     /// - `nano-banana` - from 50 credits/image
     ///   - Supported resolutions: 640px, 1k
     ///   - Available for tiers: creator, pro, business
@@ -101,7 +113,10 @@ pub struct CreateRequest {
     /// - `flux-3-klein` - 640px, 1k, 2k
     /// - `gpt-image-2` - 640px, 1k, 2k, 4k
     /// - `gpt-image-2.5-flare` - 640px, 1k, 2k, 4k
+    /// - `gpt-image-2.6-sunburst` - 1k
     /// - `krea-2` - 640px, 1k
+    /// - `mai-image-2.7` - 1k
+    /// - `mai-image-2.7-flash` - 1k
     /// - `nano-banana` - 640px, 1k
     /// - `nano-banana-2` - 640px, 1k, 2k, 4k
     /// - `nano-banana-2-lite` - 640px, 1k
