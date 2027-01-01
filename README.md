@@ -60,12 +60,19 @@ async fn main() {
                 id: project.id.clone(),
             })
             .await
-            .expect("could not get the video");
+            .unwrap_or_else(|error| {
+                eprintln!("Could not get video {}: {error}", project.id);
+                std::process::exit(1);
+            });
         println!("Status: {}", video.status);
 
         match video.status {
             Status::Complete => {
-                println!("Download URL: {}", video.downloads[0].url);
+                let Some(download) = video.downloads.first() else {
+                    eprintln!("No download is available for project {}.", project.id);
+                    std::process::exit(1);
+                };
+                println!("Download URL: {}", download.url);
                 break;
             }
             Status::Error | Status::Canceled => std::process::exit(1),
