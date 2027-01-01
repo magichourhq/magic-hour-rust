@@ -17,7 +17,7 @@ cargo add tokio --features full
 
 ## Usage
 
-[Generate an API key](https://magichour.ai/developer), then save this as `src/main.rs`:
+[Generate an API key](https://magichour.ai/developer?tab=api-keys&example=v1.text_to_video.create), then save this as `src/main.rs`:
 
 ```rust
 use magic_hour::models::{
